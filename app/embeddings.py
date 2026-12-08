@@ -18,6 +18,7 @@ import asyncio
 import hashlib
 import math
 import re
+from pathlib import Path
 
 import httpx
 
@@ -93,25 +94,48 @@ async def _local_st_embedding(texts: list[str]) -> list[list[float]]:
 
 
 def _load_st_model():
-    """加载 BGE-M3 模型。优先本地目录,其次 ModelScope,最后回退 HuggingFace。"""
+    """加载 BGE-M3 模型。
+
+    优先顺序:
+    1. 项目内 models/bge-m3 目录(手动下载或已解压的权重)
+    2. ModelScope 缓存目录(国内镜像,速度快)
+    3. HuggingFace(国内较慢)
+
+    注意 ModelScope 的 snapshot_download 返回的是「缓存根目录下的模型子目录」,
+    直接用 cache_dir 参数会把模型放在 cache_dir/models/BAAI--bge-m3/ 下,多套一层。
+    这里把 cache_dir 指向 models 目录后,再把实际模型目录软链/复制到 models/bge-m3,
+    保证「项目内 models/bge-m3」这个约定稳定成立。
+    """
     from .config import ROOT
 
-    local_path = ROOT / "models" / "bge-m3"
-    if local_path.exists():
+    models_root = ROOT / "models"
+    local_path = models_root / "bge-m3"
+
+    if local_path.exists() and any(local_path.iterdir()):
         print(f"[embeddings] 从本地目录加载 BGE-M3:{local_path}")
         from sentence_transformers import SentenceTransformer
 
         return SentenceTransformer(str(local_path), device="cpu")
 
-    # 国内网络优先用 ModelScope 镜像,速度稳定
+    # 国内网络优先用 ModelScope 镜像
     try:
         from modelscope import snapshot_download
 
         print("[embeddings] 首次运行,正在从 ModelScope 下载 BGE-M3(约 2.2GB)...")
-        path = snapshot_download("BAAI/bge-m3", cache_dir=str(ROOT / "models"))
+        path = snapshot_download("BAAI/bge-m3", cache_dir=str(models_root))
         from sentence_transformers import SentenceTransformer
 
-        return SentenceTransformer(path, device="cpu")
+        # 统一成 models/bge-m3 目录结构
+        if Path(path).resolve() != local_path.resolve():
+            models_root.mkdir(parents=True, exist_ok=True)
+            if not local_path.exists():
+                try:
+                    local_path.symlink_to(Path(path), target_is_directory=True)
+                except OSError:
+                    import shutil
+
+                    shutil.copytree(path, local_path, dirs_exist_ok=True)
+        return SentenceTransformer(str(local_path), device="cpu")
     except ImportError:
         pass
 

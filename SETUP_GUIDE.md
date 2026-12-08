@@ -40,7 +40,7 @@ $env:PY = "C:\Users\10427\.workbuddy\binaries\python\envs\default\Scripts\python
 
 ### 进入项目
 ```bash
-cd C:\Users\10427\WorkBuddy\2026-12-02-11-23-27\rag-qa-system
+cd C:\rag-qa-system
 ```
 
 ### 配置 DeepSeek Key
