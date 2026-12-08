@@ -1,0 +1,33 @@
+#!/bin/sh
+# CourseRAG 密钥防护 pre-commit hook
+#
+# 这个文件随仓库一起克隆,所有 clone / fork 本项目的人都会自动获得这层保护。
+#
+# 作用:提交前扫描暂存区,发现真实 API Key 就拒绝提交。
+# 退出码非 0 会中止 git commit。
+#
+# ⚠️ 路径必须用相对定位 —— git 会在仓库根目录执行 hook,
+#    所以这里用 git rev-parse 拿到仓库根,再拼出脚本路径。
+#    硬编码绝对路径会让换机 clone 后 hook 静默失效。
+
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+GUARD="$REPO_ROOT/scripts/guard_secrets.py"
+
+if [ ! -f "$GUARD" ]; then
+    echo "警告:未找到密钥扫描脚本 $GUARD,跳过检查"
+    exit 0
+fi
+
+# 优先用当前 Python;找不到就尝试常见命令
+if command -v python >/dev/null 2>&1; then
+    PYTHON=python
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+else
+    echo "警告:未找到 python,跳过密钥检查"
+    exit 0
+fi
+
+exec "$PYTHON" "$GUARD"

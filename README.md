@@ -74,17 +74,33 @@
 项目开源,API Key 存在 `.env` 里。除了 `.gitignore` 排除,还加了一层**提交期拦截**:
 
 ```bash
-python scripts/install_hooks.py   # 一次性安装 pre-commit hook
+python scripts/install_hooks.py   # 一次性启用(相当于"装依赖"的一步)
 ```
 
-安装后,任何 `git commit` 都会先扫描暂存区:
+启用后,任何 `git commit` 都会先扫描暂存区:
 
 - 检测到真实密钥(`sk-` / `sk-sp-` / `AIza` / `ghp_` 等格式)→ **直接拒绝提交**
 - `.env` / `credentials.json` 等敏感文件名 → **直接拒绝提交**
 - 文档里的教学示例(`sk-your-key-here`)→ 正常放行,不会误报
 
-**这个 hook 随仓库一起克隆,所有 fork 的人都会自动获得这层保护** ——
-开源项目该有的样子。
+### 实现方式(开源项目标准做法)
+
+hook 文件放在 **`.githooks/pre-commit`** 而不是 `.git/hooks/`:
+
+| 做法 | 别人 clone 后 | 换机器 | 评价 |
+|---|---|---|---|
+| `.git/hooks/` | ❌ 得不到 | ❌ 路径失效 | 只保护自己 |
+| **`.githooks/` + `core.hooksPath`** | ✅ 得到 | ✅ 相对路径定位 | **保护所有 fork 者** |
+
+```bash
+git config core.hooksPath .githooks
+```
+
+hook 内部用 `git rev-parse --show-toplevel` 定位仓库根,不硬编码绝对路径 ——
+所以在 `/Users/xxx/xxx` 或 `D:\projects\xxx` 下 clone 都正常工作。
+
+> ⚠️ `core.hooksPath` 是**本地配置**,不随克隆传播(git 的设计),
+> 所以使用者仍需跑一次上面那条命令。这是开源项目的通行做法,相当于装依赖。
 
 > ⚠️ 已经被提交过的密钥,改文件名或加 gitignore 都没用,**必须去平台重置**。
 
