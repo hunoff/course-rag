@@ -29,7 +29,7 @@
 > **这让我意识到:检索指标好 ≠ 端到端好,必须端到端验证。**
 
 完整评测数据见 `eval/results.json` 与 `eval/retrieval_results.json`,
-调试全过程见 [`评测诊断记录.md`](./评测诊断记录.md)。
+调试全过程见 [`DEBUGGING_NOTES.md`](./DEBUGGING_NOTES.md)。
 
 ---
 
@@ -68,7 +68,22 @@
 | **阈值标定** | 闸门阈值按检索模式分别网格搜索标定,附标定脚本 |
 | **双层评测** | 检索层评测(不依赖 LLM)+ 端到端评测,两者互为对照 |
 
+## 技术栈
+
+| 层 | 选型 |
+|---|---|
+| API | FastAPI · Pydantic v2 · httpx(async) |
+| 检索 | 自研混合检索 · BM25 · RRF 融合 · BGE-M3(sentence-transformers,1024 维) |
+| 生成 | OpenAI 兼容协议(DeepSeek / 通义 / Ollama 可换)· JSON Schema 结构化输出 |
+| 工程 | Git · GitHub Actions · pytest · k6 压测 |
+
+> **没装 LangChain 是刻意的** —— 手写全链路是为了理解每个组件的取舍,
+> 面试时能说清"为什么这么设计"而不是"框架这么用的"。详见 `DEBUGGING_NOTES.md`。
+
 ## 快速开始
+
+> **Windows 用户**:`run.bat` 已经封装好正确的 Python 解释器,直接 `run index` / `run server` / `run eval` 即可。
+> macOS / Linux 用户用下面的命令。
 
 ### 1. 安装
 
@@ -77,39 +92,73 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-### 2. 准备文档
+可选(本地语义向量后端,约 2.2GB 模型):
+
+```bash
+python -m pip install sentence-transformers modelscope
+python -c "from modelscope import snapshot_download; snapshot_download('BAAI/bge-m3', cache_dir='./models')"
+```
+
+### 2. 配置模型
+
+编辑 `.env`:
+
+```bash
+# 对话模型(OpenAI 兼容协议,换服务商只改这三行)
+LLM_API_KEY=你的key
+LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_MODEL=deepseek-v4-flash
+
+# 向量化后端:local_st = 本地 BGE-M3(真实语义,离线可用)
+EMBEDDING_BACKEND=local_st
+```
+
+也可以用交互式脚本配置(带格式校验和连通性测试):
+
+```bash
+python scripts/setup_key.py
+```
+
+### 3. 准备文档
 
 把资料放进 `data/` 目录(支持 `.md` / `.pdf` / `.txt`)。
-仓库里已有一份示例 `data/sample_course.md`,可直接跑通。
+仓库里已有一份示例 `data/sample_course.md` 和我整理的
+`data/ai_app_dev_handbook.md`(约 7000 字,8 章),可直接跑通。
 
-### 3. 构建索引
+### 4. 构建索引
 
 ```bash
 python -m scripts.build_index
 ```
 
-### 4. 启动服务
+### 5. 启动服务
 
 ```bash
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-访问 http://127.0.0.1:8000/docs 查看交互式 API 文档。
+访问 http://127.0.0.1:8000/docs 查看交互式 API 文档,可直接 `/ask` 提问。
 
-### 5. 跑评测
+### 6. 跑评测
 
 ```bash
-cp eval/dataset.example.json eval/dataset.json   # 先复制成自己的评测集
+# 端到端评测(需要 LLM Key)
 python -m eval.run_eval --compare
+
+# 检索层评测(不需要 LLM)
+python -m eval.run_retrieval_eval --compare
+
+# 按检索模式标定闸门阈值
+python -m eval.calibrate_per_mode
 ```
 
 输出三种检索方式的对比表:
 
 ```
 模式          答案命中率         拒答准确率         引用覆盖率         幻觉率
-vector      77.8%         100.0%        58.3%         0.0%
-bm25        77.8%         100.0%        75.0%         0.0%
-hybrid      77.8%         100.0%        66.7%         0.0%
+vector      73.5%         100.0%        77.5%         0.0%
+bm25        82.4%         100.0%        80.0%         0.0%
+hybrid      76.5%         100.0%        77.5%         0.0%
 ```
 
 ### 6. 启用真实模型(可选)

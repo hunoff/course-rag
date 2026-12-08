@@ -1,4 +1,4 @@
-# 环境说明与常用命令
+# Setup Guide · 环境说明与常用命令
 
 ## ⚠️ 本机有 3 个 Python,只能用 `envs/default`
 
