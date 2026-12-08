@@ -162,14 +162,17 @@ async def main() -> None:
 
     key = args.key
     if not key:
-        print("\n请粘贴你的 DeepSeek API Key(在 platform.deepseek.com 的 API Keys 页面获取)")
-        print("提示:输入时不会回显,粘贴后直接回车即可")
+        print()
+        print("请粘贴你的 DeepSeek API Key")
+        print("  · 在 https://platform.deepseek.com/api_keys 创建")
+        print("  · 输入时不会回显,粘贴后直接回车")
+        print("  · 想重新生成?先在平台点 Deactivate 停用旧的,再 Create new key")
         try:
             import getpass
 
-            key = getpass.getpass("Key: ")
+            key = getpass.getpass("\nKey: ")
         except Exception:
-            print("输入被取消")
+            print("\n输入被取消")
             return
 
     key = key.strip()
@@ -192,10 +195,20 @@ async def main() -> None:
     print(f"结果:{msg}")
 
     if ok:
-        print("\n配置完成。下一步:")
-        print("  python -m eval.run_eval --compare    # 跑端到端三模式评测")
+        print()
+        print("=" * 62)
+        print("✅ 配置完成")
+        print("=" * 62)
+        print()
+        print("⚠️  别忘了最后一步:回到平台把【旧的 key】点 Deactivate 停用。")
+        print("   新 key 能用了就说明旧 key 确实该作废了 —— 停用后万一泄露也没用。")
+        print()
+        print("接下来:")
+        print("  run eval       跑端到端评测")
+        print("  run server     启动服务")
     else:
-        print("\n如果 Key 无效,请到 platform.deepseek.com 重新创建")
+        print()
+        print("如果 Key 无效,请到 platform.deepseek.com/api_keys 重新创建")
 
 
 if __name__ == "__main__":
