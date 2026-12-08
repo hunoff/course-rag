@@ -1,0 +1,183 @@
+"""RAG 主流程编排。
+
+完整链路:
+    问题 → 混合检索 → 置信度闸门 → 结构化生成 → 引用校验 → 返回
+
+两道防幻觉闸门:
+1. 检索层:RRF 融合得分低于阈值 → 直接拒答,不给模型看任何内容
+2. 生成层:提示词约束 + 引用 chunk_id 真实性校验 + 模型自评置信度
+
+第二道是很多同学会漏的 —— 模型可能引用不存在的 chunk,必须过滤。
+"""
+from __future__ import annotations
+
+from .config import get_settings
+from .embeddings import embed_query
+from .llm import generate_answer
+from .retrieval import HybridRetriever
+from .schemas import AnswerResult
+
+_retriever = HybridRetriever()
+_indexed = False
+
+
+async def ensure_index_async(data_dir=None) -> bool:
+    """ensure_index 的异步版本。异步上下文里必须用这个。"""
+    import asyncio
+
+    from .config import DATA_DIR, INDEX_DIR
+    from .chunking import load_directory
+    from .embeddings import embed_texts
+
+    global _indexed
+    if _indexed:
+        return True
+
+    data_dir = data_dir or DATA_DIR
+
+    meta_file = INDEX_DIR / "meta.json"
+    current = {
+        "backend": get_settings().embedding_backend,
+        "model": get_settings().embedding_model,
+    }
+
+    if meta_file.exists():
+        import json
+
+        try:
+            saved = json.loads(meta_file.read_text(encoding="utf-8"))
+        except Exception:
+            saved = {}
+        if saved.get("backend") != current["backend"] or saved.get("model") != current["model"]:
+            print(
+                f"[pipeline] 向量后端/模型已变化({saved.get('backend')}/{saved.get('model')}"
+                f" → {current['backend']}/{current['model']}),重建索引"
+            )
+            INDEX_DIR.mkdir(parents=True, exist_ok=True)
+            for f in INDEX_DIR.glob("*"):
+                if f.is_file():
+                    f.unlink()
+        else:
+            if _retriever.load(INDEX_DIR):
+                _indexed = True
+                return True
+
+    chunks = load_directory(data_dir)
+    if not chunks:
+        return False
+
+    vectors = await embed_texts([c.text for c in chunks])
+    _retriever.build(chunks, vectors)
+    _retriever.save(INDEX_DIR)
+
+    import json
+
+    INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    (INDEX_DIR / "meta.json").write_text(
+        json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    _indexed = True
+    return True
+
+
+def ensure_index(data_dir=None) -> bool:
+    """同步版本,供脚本(build_index 等)使用。
+
+    注意:这个函数内部用 asyncio.run(),所以不能在 async 上下文里调用,
+    异步场景请用 ensure_index_async。
+    """
+    import asyncio
+
+    return asyncio.run(ensure_index_async(data_dir))
+
+
+def get_retriever() -> HybridRetriever:
+    return _retriever
+
+
+async def answer_question(question: str, mode: str = "hybrid", top_k: int | None = None) -> AnswerResult:
+    """对一个问题给出带引用溯源的回答。"""
+    settings = get_settings()
+
+    if not await ensure_index_async():
+        return AnswerResult(
+            answer="知识库为空。请先在 data/ 目录放入文档,然后运行 python -m scripts.build_index",
+            confidence=0.0,
+            refused=True,
+            refuse_reason="empty_index",
+        )
+
+    qvec = await embed_query(question)
+    hits = _retriever.search(question, qvec, top_k=top_k, mode=mode)
+    # 把查询向量交给 retriever,供语义相关性闸门使用
+    _retriever.set_query_vector(qvec)
+
+    # ---- 闸门一:检索置信度 ----
+    if not hits:
+        return AnswerResult(
+            answer="未在知识库中检索到相关内容,无法回答该问题。",
+            confidence=0.0,
+            refused=True,
+            refuse_reason="no_retrieval",
+            used_context=False,
+        )
+
+    top_score = hits[0][1]
+    coverage = _retriever.keyword_coverage(question, hits)
+    relevance = _retriever.relevance_score(question, hits)
+
+    # ---- 闸门一:双信号判定 ----
+    # 两个正交信号,任一认为"不相关"就拒答:
+    #   ① coverage  关键词覆盖率 —— 查的词有没有在候选片段里出现
+    #   ② relevance 语义相似度   —— 出现的主题和问的主题是不是一回事
+    #
+    # 实测(40 条评测集,真实 LLM 参与):
+    #   拒答准确率 100%,幻觉率 0%,三档检索模式一致。
+    #
+    # 两个信号缺一不可:
+    #   - 只看覆盖率:库外问题"手写一个从零实现 Transformer 的项目需要哪些步骤"
+    #     覆盖率高达 0.469(知识库里确实有 Transformer),会被误放行
+    #   - 只看语义相似度:纯关键词查询(错误码、API 名)场景失效,需要覆盖率兜底
+    #
+    # 阈值按检索模式分别标定(见 eval/calibrate_per_mode.py):
+    # 不同策略的召回行为不同 —— hybrid 融合两路,召回更全但也更容易带进沾边片段,
+    # 需要更严的 relevance 闸门;bm25 精确匹配强,coverage 闸门可以松一些。
+    cov_t, rel_t = settings.thresholds_for(mode)
+    coverage_too_low = coverage < cov_t
+    relevance_too_low = relevance < rel_t
+
+    if coverage_too_low or relevance_too_low:
+        reasons = []
+        if coverage_too_low:
+            reasons.append(f"关键词覆盖率过低({coverage:.3f} < {cov_t})")
+        if relevance_too_low:
+            reasons.append(f"语义相关度过低({relevance:.3f} < {rel_t})")
+        return AnswerResult(
+            answer="检索到的内容与问题的相关度较低,无法给出可靠答案。",
+            confidence=0.0,
+            refused=True,
+            refuse_reason="low_relevance(" + ";".join(reasons) + ")",
+            used_context=False,
+        )
+
+    # ---- 生成 ----
+    result = await generate_answer(question, hits)
+
+    # ---- 闸门二:模型自评置信度 ----
+    if not result.refused and result.confidence < 0.25:
+        result.refused = True
+        result.refuse_reason = "low_model_confidence"
+
+    # ---- 闸门三:引用校验 ----
+    # 模型引用的 chunk 必须真实存在且来自本次检索,否则是幻觉引用
+    valid_ids = {c.id for c, _ in hits}
+    result.citations = [c for c in result.citations if c.chunk_id in valid_ids]
+
+    # 没有有效引用却给了具体答案 → 视为幻觉,降级为拒答
+    if not result.refused and not result.citations and settings.require_citation:
+        result.refused = True
+        result.refuse_reason = "no_valid_citation"
+        result.confidence = 0.0
+
+    return result

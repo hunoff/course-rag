@@ -1,0 +1,322 @@
+[
+  {
+    "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "note": "基础原理题,文档 1.1 节"
+  },
+  {
+    "question": "KV Cache 是用来解决什么问题的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "大模型在处理精确数学计算时应该怎么办?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.3 关键能力边界#i0"
+    ],
+    "should_refuse": false,
+    "note": "考察是否理解能力边界"
+  },
+  {
+    "question": "幻觉产生的三个主要原因是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.4 幻觉的成因#i0"
+    ],
+    "should_refuse": false,
+    "note": "多关键词,测召回完整性"
+  },
+  {
+    "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.1 Prompt 的基本结构#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "note": "边界题,答案分散在 2.1 节"
+  },
+  {
+    "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.4 结构化输出#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "余弦相似度和点积在什么条件下等价?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.2 常用相似度度量#i0",
+      "ai_app_dev_handbook.md#p0#s3.4 向量归一化的必要性#i0",
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0",
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0"
+    ],
+    "should_refuse": false,
+    "note": "这是本项目的核心发现,必须能答出来"
+  },
+  {
+    "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s近似最近邻(ANN)#i0",
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "BM25 中的 k1 和 b 分别控制什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "note": "考察是否理解切分对效果上限的影响"
+  },
+  {
+    "question": "chunk_size 和 overlap 一般怎么取值?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.3 思维链(Chain of Thought)#i0",
+      "ai_app_dev_handbook.md#p0#s4.9 上下文组装#i0",
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0",
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.10 引用溯源#i0",
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "什么场景不适合使用 Agent?判断标准是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.1 Agent 的适用边界#i0"
+    ],
+    "should_refuse": false,
+    "note": "高频送分题"
+  },
+  {
+    "question": "工具描述的写法为什么直接影响调用准确率?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.2 工具调用(Tool Calling)#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "ReAct 循环的工程要点有哪些?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.3 ReAct 循环#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.5 MCP(Model Context Protocol)#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "什么情况下才应该用多智能体?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.6 多智能体#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s评测集构建#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "LLM-as-Judge 使用时要注意什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sLLM-as-Judge#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "缓存有哪三个主要风险?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.4 缓存层次#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "RAG 系统的权限应该怎么继承?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "Prompt 注入的根本防御原则是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.5 Prompt 注入与防御#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "Spring AI 和 LangChain4j 应该怎么选?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i1"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "流式输出能改善的是什么?不能改善什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s索引选型#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "note": null
+  },
+  {
+    "question": "文档中提到 Spring Cloud Gateway 吗?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "陷阱题:文档是 AI 应用开发主题,没提微服务网关"
+  },
+  {
+    "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "陷阱题:超出文档范围,应拒答"
+  },
+  {
+    "question": "React 18 的并发渲染是怎么实现的?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "对抗题:完全无关的前端领域,必须拒答"
+  },
+  {
+    "question": "什么是 Raft 共识算法?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "对抗题:文档只提了一致性方案没提具体共识算法"
+  },
+  {
+    "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "对抗题:看似相关但文档没有实现步骤,应拒答而非编造"
+  },
+  {
+    "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "note": "陷阱题:假设性问题,文档无相关内容"
+  }
+]

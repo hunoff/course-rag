@@ -1,0 +1,61 @@
+# ===== 密钥与配置(绝对不能提交)=====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ===== 模型权重(4.3G,必须忽略)=====
+# BGE-M3 缓存,首次运行会自动重新下载(约 2.2GB)
+models/
+
+# ===== 索引缓存(可由 build_index 重建)=====
+.index/
+
+# ===== 评测运行结果(每次跑都会变)=====
+eval/results.json
+eval/retrieval_results.json
+eval/threshold_calibration.json
+eval/per_mode_thresholds.json
+
+# ⚠️ eval/dataset.json 不忽略 —— 它是评测集,属于项目资产,应该提交
+# ⚠️ eval/retrieval_dataset.json 不忽略 —— 自动生成的,也要提交
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+ENV/
+
+# ===== 测试与工具缓存 =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# ===== 系统文件 =====
+.DS_
+Thumbs.db
+desktop.ini
+
+# ===== 数据库 =====
+*.db
+*.sqlite3

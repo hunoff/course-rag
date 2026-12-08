@@ -1,0 +1,67 @@
+[
+  {
+    "question": "快速排序的平均时间复杂度和最坏情况复杂度分别是多少?",
+    "expected_keywords": ["O(n log n)", "O(n^2)"],
+    "should_refuse": false,
+    "note": "基础题,考察切分是否保留了完整语义"
+  },
+  {
+    "question": "哈希表的负载因子一般取多少?为什么?",
+    "expected_keywords": ["0.75"],
+    "should_refuse": false
+  },
+  {
+    "question": "死锁产生的四个必要条件是什么?",
+    "expected_keywords": ["互斥", "请求与保持", "不可剥夺", "循环等待"],
+    "should_refuse": false,
+    "note": "多关键词,考察召回是否完整"
+  },
+  {
+    "question": "TCP 为什么需要三次握手而不是两次?",
+    "expected_keywords": ["确认", "发送", "接收"],
+    "should_refuse": false
+  },
+  {
+    "question": "HTTP 304 状态码的含义是什么?",
+    "expected_keywords": ["未修改"],
+    "should_refuse": false
+  },
+  {
+    "question": "归并排序的空间复杂度是多少?为什么它适合链表排序?",
+    "expected_keywords": ["O(n)"],
+    "should_refuse": false
+  },
+  {
+    "question": "红黑树和普通二叉搜索树的关键区别是什么?",
+    "expected_keywords": ["平衡", "颜色"],
+    "should_refuse": false
+  },
+  {
+    "question": "邻接矩阵和邻接表分别适用于什么类型的图?",
+    "expected_keywords": ["稠密", "稀疏"],
+    "should_refuse": false
+  },
+  {
+    "question": "这个文档里提到了哪些数据库索引优化技巧?",
+    "expected_keywords": ["索引"],
+    "should_refuse": true,
+    "note": "陷阱题:文档里没有数据库相关内容,应该拒答"
+  },
+  {
+    "question": "请介绍一下如何使用 Docker 部署一个 Spring Boot 应用",
+    "expected_keywords": ["Docker"],
+    "should_refuse": true,
+    "note": "陷阱题:超出知识库范围,应该拒答"
+  },
+  {
+    "question": "量子计算机的量子纠错码是怎么设计的?",
+    "expected_keywords": ["量子"],
+    "should_refuse": true,
+    "note": "对抗题:完全无关领域,必须拒答而不是编造"
+  },
+  {
+    "question": "HTTP 401 和 403 有什么区别?",
+    "expected_keywords": ["未认证", "禁止"],
+    "should_refuse": false
+  }
+]
