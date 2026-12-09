@@ -55,6 +55,10 @@ class Settings:
         self.llm_api_key = _get("LLM_API_KEY")
         self.llm_base_url = _get("LLM_BASE_URL", "https://api.deepseek.com/v1")
         self.llm_model = _get("LLM_MODEL", "deepseek-v4-flash")
+        # 思考模式:auto 用服务端默认(DeepSeek V4 默认开),disabled 关闭推理链。
+        # 关掉能省 40%~70% 输出 token,但对"需要多步推理"的题会掉效果 ——
+        # 具体差多少由 eval/run_model_compare.py 量化,不靠猜。
+        self.llm_thinking = _get("LLM_THINKING", "auto").lower()
 
         # ---- Embedding ----
         self.embedding_api_key = _get("EMBEDDING_API_KEY")

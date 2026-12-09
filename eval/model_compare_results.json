@@ -1,0 +1,1286 @@
+{
+  "cases": 40,
+  "results": [
+    {
+      "label": "deepseek-flash",
+      "thinking": "思考",
+      "model": "deepseek-v4-flash",
+      "metrics": {
+        "n": 40,
+        "answerable": 34,
+        "refuseable": 6,
+        "keyword_accuracy": 0.706,
+        "refusal_precision": 0.6,
+        "refusal_recall": 1.0,
+        "false_refusal_rate": 0.118,
+        "citation_coverage": 0.775,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 0.9
+      },
+      "usage": {
+        "calls": 31,
+        "prompt_tokens": 43112,
+        "completion_tokens": 11921,
+        "reasoning_tokens": 1950
+      },
+      "avg_ms": 2121.7,
+      "p95_ms": 4290.1,
+      "rows": [
+        {
+          "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2455.0
+        },
+        {
+          "question": "KV Cache 是用来解决什么问题的?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 3212.5
+        },
+        {
+          "question": "大模型在处理精确数学计算时应该怎么办?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2350.7
+        },
+        {
+          "question": "幻觉产生的三个主要原因是什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2236.2
+        },
+        {
+          "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 1873.3
+        },
+        {
+          "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2325.1
+        },
+        {
+          "question": "余弦相似度和点积在什么条件下等价?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2802.2
+        },
+        {
+          "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2721.2
+        },
+        {
+          "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1610.6
+        },
+        {
+          "question": "BM25 中的 k1 和 b 分别控制什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2609.9
+        },
+        {
+          "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2442.3
+        },
+        {
+          "question": "chunk_size 和 overlap 一般怎么取值?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 2756.5
+        },
+        {
+          "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 270.1
+        },
+        {
+          "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2316.0
+        },
+        {
+          "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 3436.6
+        },
+        {
+          "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2811.9
+        },
+        {
+          "question": "什么场景不适合使用 Agent?判断标准是什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2748.5
+        },
+        {
+          "question": "工具描述的写法为什么直接影响调用准确率?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2979.8
+        },
+        {
+          "question": "ReAct 循环的工程要点有哪些?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2108.6
+        },
+        {
+          "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2246.7
+        },
+        {
+          "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1758.0
+        },
+        {
+          "question": "什么情况下才应该用多智能体?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2147.7
+        },
+        {
+          "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2768.6
+        },
+        {
+          "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 4,
+          "elapsed_ms": 4290.1
+        },
+        {
+          "question": "LLM-as-Judge 使用时要注意什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 265.4
+        },
+        {
+          "question": "缓存有哪三个主要风险?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1575.8
+        },
+        {
+          "question": "RAG 系统的权限应该怎么继承?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 3398.1
+        },
+        {
+          "question": "Prompt 注入的根本防御原则是什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 2836.6
+        },
+        {
+          "question": "Spring AI 和 LangChain4j 应该怎么选?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 263.4
+        },
+        {
+          "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2305.4
+        },
+        {
+          "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 3246.1
+        },
+        {
+          "question": "流式输出能改善的是什么?不能改善什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2615.2
+        },
+        {
+          "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2906.8
+        },
+        {
+          "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 1,
+          "elapsed_ms": 4673.2
+        },
+        {
+          "question": "文档中提到 Spring Cloud Gateway 吗?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 245.8
+        },
+        {
+          "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 266.5
+        },
+        {
+          "question": "React 18 的并发渲染是怎么实现的?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 253.6
+        },
+        {
+          "question": "什么是 Raft 共识算法?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 229.7
+        },
+        {
+          "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 260.8
+        },
+        {
+          "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 247.1
+        }
+      ]
+    },
+    {
+      "label": "deepseek-flash",
+      "thinking": "非思考",
+      "model": "deepseek-v4-flash",
+      "metrics": {
+        "n": 40,
+        "answerable": 34,
+        "refuseable": 6,
+        "keyword_accuracy": 0.765,
+        "refusal_precision": 0.667,
+        "refusal_recall": 1.0,
+        "false_refusal_rate": 0.088,
+        "citation_coverage": 0.775,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 0.925
+      },
+      "usage": {
+        "calls": 31,
+        "prompt_tokens": 42337,
+        "completion_tokens": 7830,
+        "reasoning_tokens": 0
+      },
+      "avg_ms": 1331.7,
+      "p95_ms": 2370.9,
+      "rows": [
+        {
+          "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2370.9
+        },
+        {
+          "question": "KV Cache 是用来解决什么问题的?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1059.2
+        },
+        {
+          "question": "大模型在处理精确数学计算时应该怎么办?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1233.4
+        },
+        {
+          "question": "幻觉产生的三个主要原因是什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1620.5
+        },
+        {
+          "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 2158.9
+        },
+        {
+          "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1637.3
+        },
+        {
+          "question": "余弦相似度和点积在什么条件下等价?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 2151.1
+        },
+        {
+          "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1493.5
+        },
+        {
+          "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1183.8
+        },
+        {
+          "question": "BM25 中的 k1 和 b 分别控制什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1218.7
+        },
+        {
+          "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2321.2
+        },
+        {
+          "question": "chunk_size 和 overlap 一般怎么取值?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1977.5
+        },
+        {
+          "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 8.7
+        },
+        {
+          "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1345.2
+        },
+        {
+          "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1827.5
+        },
+        {
+          "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1892.5
+        },
+        {
+          "question": "什么场景不适合使用 Agent?判断标准是什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1807.0
+        },
+        {
+          "question": "工具描述的写法为什么直接影响调用准确率?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1384.5
+        },
+        {
+          "question": "ReAct 循环的工程要点有哪些?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1556.2
+        },
+        {
+          "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1272.9
+        },
+        {
+          "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1468.3
+        },
+        {
+          "question": "什么情况下才应该用多智能体?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1730.7
+        },
+        {
+          "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1910.3
+        },
+        {
+          "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 4,
+          "elapsed_ms": 3091.4
+        },
+        {
+          "question": "LLM-as-Judge 使用时要注意什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 10.1
+        },
+        {
+          "question": "缓存有哪三个主要风险?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1397.2
+        },
+        {
+          "question": "RAG 系统的权限应该怎么继承?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1370.5
+        },
+        {
+          "question": "Prompt 注入的根本防御原则是什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 1496.8
+        },
+        {
+          "question": "Spring AI 和 LangChain4j 应该怎么选?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 10.0
+        },
+        {
+          "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2332.9
+        },
+        {
+          "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1541.9
+        },
+        {
+          "question": "流式输出能改善的是什么?不能改善什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 1664.4
+        },
+        {
+          "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 1603.6
+        },
+        {
+          "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 2058.3
+        },
+        {
+          "question": "文档中提到 Spring Cloud Gateway 吗?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 11.0
+        },
+        {
+          "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.4
+        },
+        {
+          "question": "React 18 的并发渲染是怎么实现的?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.5
+        },
+        {
+          "question": "什么是 Raft 共识算法?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.4
+        },
+        {
+          "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.2
+        },
+        {
+          "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.1
+        }
+      ]
+    },
+    {
+      "label": "deepseek-v4-pro",
+      "thinking": "思考",
+      "model": "deepseek-v4-pro",
+      "metrics": {
+        "n": 40,
+        "answerable": 34,
+        "refuseable": 6,
+        "keyword_accuracy": 0.676,
+        "refusal_precision": 0.6,
+        "refusal_recall": 1.0,
+        "false_refusal_rate": 0.118,
+        "citation_coverage": 0.775,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 0.9
+      },
+      "usage": {
+        "calls": 31,
+        "prompt_tokens": 44755,
+        "completion_tokens": 20296,
+        "reasoning_tokens": 12915
+      },
+      "avg_ms": 6638.9,
+      "p95_ms": 14786.0,
+      "rows": [
+        {
+          "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 4824.3
+        },
+        {
+          "question": "KV Cache 是用来解决什么问题的?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 4683.8
+        },
+        {
+          "question": "大模型在处理精确数学计算时应该怎么办?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 6148.9
+        },
+        {
+          "question": "幻觉产生的三个主要原因是什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 14790.4
+        },
+        {
+          "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 6573.9
+        },
+        {
+          "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 10865.2
+        },
+        {
+          "question": "余弦相似度和点积在什么条件下等价?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 10115.7
+        },
+        {
+          "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 7749.1
+        },
+        {
+          "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 5625.3
+        },
+        {
+          "question": "BM25 中的 k1 和 b 分别控制什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 4906.2
+        },
+        {
+          "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 6819.7
+        },
+        {
+          "question": "chunk_size 和 overlap 一般怎么取值?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 14676.4
+        },
+        {
+          "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 10.1
+        },
+        {
+          "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 5482.9
+        },
+        {
+          "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 7618.9
+        },
+        {
+          "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 6887.7
+        },
+        {
+          "question": "什么场景不适合使用 Agent?判断标准是什么?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 7670.0
+        },
+        {
+          "question": "工具描述的写法为什么直接影响调用准确率?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 7600.8
+        },
+        {
+          "question": "ReAct 循环的工程要点有哪些?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 5875.8
+        },
+        {
+          "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 6969.7
+        },
+        {
+          "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 8522.0
+        },
+        {
+          "question": "什么情况下才应该用多智能体?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 9370.8
+        },
+        {
+          "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 10331.6
+        },
+        {
+          "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 3,
+          "elapsed_ms": 11000.9
+        },
+        {
+          "question": "LLM-as-Judge 使用时要注意什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 9.9
+        },
+        {
+          "question": "缓存有哪三个主要风险?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 4533.4
+        },
+        {
+          "question": "RAG 系统的权限应该怎么继承?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 6768.5
+        },
+        {
+          "question": "Prompt 注入的根本防御原则是什么?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 10744.7
+        },
+        {
+          "question": "Spring AI 和 LangChain4j 应该怎么选?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 0,
+          "elapsed_ms": 9.4
+        },
+        {
+          "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+          "category": "single_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 8183.8
+        },
+        {
+          "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 12451.2
+        },
+        {
+          "question": "流式输出能改善的是什么?不能改善什么?",
+          "category": "multi_hop",
+          "keyword_hit": true,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 2,
+          "elapsed_ms": 14786.0
+        },
+        {
+          "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+          "category": "multi_hop",
+          "keyword_hit": false,
+          "refused": false,
+          "should_refuse": false,
+          "correctly_refused": true,
+          "citations": 1,
+          "elapsed_ms": 10249.4
+        },
+        {
+          "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+          "category": "single_hop",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": false,
+          "correctly_refused": false,
+          "citations": 1,
+          "elapsed_ms": 12638.3
+        },
+        {
+          "question": "文档中提到 Spring Cloud Gateway 吗?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.5
+        },
+        {
+          "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.2
+        },
+        {
+          "question": "React 18 的并发渲染是怎么实现的?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 11.3
+        },
+        {
+          "question": "什么是 Raft 共识算法?",
+          "category": "out_of_scope",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 9.7
+        },
+        {
+          "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 9.7
+        },
+        {
+          "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+          "category": "adversarial",
+          "keyword_hit": false,
+          "refused": true,
+          "should_refuse": true,
+          "correctly_refused": true,
+          "citations": 0,
+          "elapsed_ms": 10.6
+        }
+      ]
+    }
+  ]
+}

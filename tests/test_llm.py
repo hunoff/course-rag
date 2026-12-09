@@ -152,3 +152,68 @@ class TestSchema:
     def test_confidence_bounded(self):
         conf = ANSWER_SCHEMA["properties"]["confidence"]
         assert conf["minimum"] == 0 and conf["maximum"] == 1
+
+
+class TestThinkingMode:
+    """思考模式开关。
+
+    为什么单独测?这个参数传错**不会报错**,只会让成本悄悄翻倍或效果悄悄下降 ——
+    实测 enable_thinking=false 是无效的(推理 token 仍然产生),
+    只有 thinking={"type":"disabled"} 才真的关掉。
+    """
+
+    def test_disabled_maps_to_thinking_param(self):
+        from app.llm import _thinking_param
+
+        class S:
+            llm_thinking = "disabled"
+
+        assert _thinking_param(S()) == {"thinking": {"type": "disabled"}}
+
+    def test_auto_sends_no_extra_param(self):
+        """auto 时不要塞任何参数,交给服务端默认。"""
+        from app.llm import _thinking_param
+
+        class S:
+            llm_thinking = "auto"
+
+        assert _thinking_param(S()) == {}
+
+    def test_various_off_spellings(self):
+        from app.llm import _thinking_param
+
+        for val in ("off", "none", "false", "disabled"):
+            class S:
+                llm_thinking = val
+
+            assert _thinking_param(S()) == {"thinking": {"type": "disabled"}}
+
+
+class TestUsageAccounting:
+    """token 记账 —— 评测脚本的成本列靠它,算错不会报错,只会让表里的数字是假的。"""
+
+    def test_accumulates_across_calls(self):
+        from app import llm
+
+        llm.reset_usage()
+        llm._record_usage(
+            {
+                "prompt_tokens": 100,
+                "completion_tokens": 50,
+                "completion_tokens_details": {"reasoning_tokens": 30},
+            }
+        )
+        llm._record_usage({"prompt_tokens": 20, "completion_tokens": 10})
+        snap = llm.usage_snapshot()
+        assert snap["calls"] == 2
+        assert snap["prompt_tokens"] == 120
+        assert snap["completion_tokens"] == 60
+        # 第二次没有 reasoning_tokens 字段,不能抛异常、不能算错
+        assert snap["reasoning_tokens"] == 30
+
+    def test_missing_usage_is_ignored(self):
+        from app import llm
+
+        llm.reset_usage()
+        llm._record_usage(None)
+        assert llm.usage_snapshot()["calls"] == 0

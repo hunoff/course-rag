@@ -11,6 +11,7 @@ REM    run retrieval          retrieval-layer eval, 3 modes compared
 REM    run calibrate          calibrate gate thresholds per mode
 REM    run agent              agent A/B eval (langgraph vs lightweight)
 REM    run mcp                MCP server self-check (list tools via stdio)
+REM    run models             model selection compare (flash / pro / no-thinking)
 REM    run server             start FastAPI on port 8000
 REM    run test               run pytest
 REM ============================================================
@@ -43,11 +44,12 @@ if "%CMD%"=="retrieval" goto do_retrieval
 if "%CMD%"=="calibrate" goto do_calibrate
 if "%CMD%"=="agent" goto do_agent
 if "%CMD%"=="mcp" goto do_mcp
+if "%CMD%"=="models" goto do_models
 if "%CMD%"=="server" goto do_server
 if "%CMD%"=="test" goto do_test
 
 echo [ERROR] Unknown command: %CMD%
-echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / server / test
+echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / models / server / test
 pause
 exit /b 1
 
@@ -81,6 +83,10 @@ goto end
 
 :do_mcp
 "%PY%" -m app.mcp_client
+goto end
+
+:do_models
+"%PY%" -m eval.run_model_compare
 goto end
 
 :do_server

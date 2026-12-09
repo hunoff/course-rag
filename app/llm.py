@@ -23,6 +23,46 @@ SYSTEM_PROMPT = """你是一个严谨的知识库问答助手。请严格遵守�
 5. confidence 表示你对答案的置信度(0-1),如果资料不足请给低分
 6. 严格输出 JSON,不要输出任何其他文字"""
 
+
+# --------------------------------------------------------------------------
+# token 用量统计 —— 只服务评测脚本
+# --------------------------------------------------------------------------
+# 为什么不用返回值传 usage?因为 usage 要穿过 pipeline → AnswerResult 一路带出来,
+# 会把面向业务的响应契约污染成"评测探针"。评测是旁路需求,就该用旁路手段。
+_USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0}
+
+
+def _record_usage(usage: dict | None) -> None:
+    if not usage:
+        return
+    _USAGE["calls"] += 1
+    _USAGE["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
+    _USAGE["completion_tokens"] += int(usage.get("completion_tokens") or 0)
+    details = usage.get("completion_tokens_details") or {}
+    _USAGE["reasoning_tokens"] += int(details.get("reasoning_tokens") or 0)
+
+
+def usage_snapshot() -> dict:
+    """当前累计 token 用量(评测脚本在每组跑完时读一次)。"""
+    return dict(_USAGE)
+
+
+def reset_usage() -> None:
+    for k in _USAGE:
+        _USAGE[k] = 0
+
+
+def _thinking_param(settings) -> dict:
+    """把配置里的思考模式翻译成请求参数。
+
+    DeepSeek V4 默认带推理链(usage 里能看到 reasoning_tokens),
+    要关掉得显式传 thinking={"type":"disabled"};传 enable_thinking=false 是**无效**的
+    —— 实测那样 reasoning_tokens 仍是 63,只有 thinking 参数才真的起作用。
+    """
+    if settings.llm_thinking in {"disabled", "off", "none", "false"}:
+        return {"thinking": {"type": "disabled"}}
+    return {}
+
 ANSWER_SCHEMA = {
     "type": "object",
     "properties": {
@@ -86,6 +126,7 @@ async def generate_answer(
             "type": "json_schema",
             "json_schema": {"name": "answer", "schema": ANSWER_SCHEMA},
         },
+        **_thinking_param(settings),
     }
 
     url = settings.llm_base_url.rstrip("/") + "/chat/completions"
@@ -98,7 +139,9 @@ async def generate_answer(
         async with httpx.AsyncClient(timeout=timeout) as client:
             resp = await client.post(url, headers=headers, json=payload)
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
+            body = resp.json()
+            _record_usage(body.get("usage"))
+            content = body["choices"][0]["message"]["content"]
     except Exception as exc:  # 网络/格式/额度问题都走这里
         return _fallback_answer(question, chunks, f"模型调用失败:{type(exc).__name__}")
 
@@ -130,7 +173,9 @@ async def _retry_without_schema(
         async with httpx.AsyncClient(timeout=60.0) as client:
             resp = await client.post(url, headers=headers, json=fallback_payload)
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
+            body = resp.json()
+            _record_usage(body.get("usage"))
+            content = body["choices"][0]["message"]["content"]
         parsed = _parse_json(content)
         if parsed is None:
             return _fallback_answer(question, chunks, "模型返回内容无法解析为 JSON")
@@ -268,6 +313,7 @@ async def chat_completion(
         payload["tool_choice"] = tool_choice or "auto"
     if response_format:
         payload["response_format"] = response_format
+    payload.update(_thinking_param(settings))
 
     url = settings.llm_base_url.rstrip("/") + "/chat/completions"
     headers = {
@@ -278,7 +324,9 @@ async def chat_completion(
     async with httpx.AsyncClient(timeout=timeout) as client:
         resp = await client.post(url, headers=headers, json=payload)
         resp.raise_for_status()
-        message = resp.json()["choices"][0]["message"]
+        body = resp.json()
+        _record_usage(body.get("usage"))
+        message = body["choices"][0]["message"]
 
     return {
         "content": message.get("content"),

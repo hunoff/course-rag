@@ -86,8 +86,57 @@
 > 答案命中率与引用覆盖率轻微漂移 —— 这也是我坚持两层评测的原因。
 
 完整数据见 `eval/retrieval_results.json`(217 条检索层)、
-`eval/results_hybrid_v2.json`(端到端新口径)、`eval/agent_ab_results.json`(编排层 A/B),
+`eval/results_hybrid_v2.json`(端到端新口径)、`eval/agent_ab_results.json`(编排层 A/B)、`eval/model_compare_results.json`(模型选型),
 调试全过程见 [`DEBUGGING_NOTES.md`](./DEBUGGING_NOTES.md)。
+
+---
+
+## 🧠 模型选型对比
+
+同一套 40 条评测集、同一检索链路、同一闸门,只换模型和思考模式(`run.bat models` 可复现):
+
+| 指标 | flash · 思考 | **flash · 非思考** | pro · 思考 |
+|---|---|---|---|
+| 答案命中率 | 70.6% | **76.5%** | 67.6% |
+| 拒答精确率 | 60.0% | **66.7%** | 60.0% |
+| 误拒率 | 11.8% | **8.8%** | 11.8% |
+| 幻觉率 | 0% | 0% | 0% |
+| 平均延迟 | 2122 ms | **1332 ms** | 6639 ms |
+| P95 延迟 | 4290 ms | **2371 ms** | 14786 ms |
+| 平均输出 token | 385 | **253** | 655 |
+| 其中推理 token | 63 | 0 | 417 |
+| 相对输出成本 | 1.00x | **0.66x** | 1.70x |
+
+### 结论:效果差异是噪声,成本差异是事实
+
+**先说实话:34 条库内题里,三组只有 3 条结果不同。**
+命中率 70.6% / 76.5% / 67.6% 的差距全部来自这 3 条,**统计上不足以说"非思考更准"**。
+我不会拿这个去论证哪个模型更聪明。
+
+**但成本那几行是确定的:**
+- 非思考比思考省 **34% 输出 token**、快 **37%**
+- pro 比 flash 多 **70% token**、慢 **3.1 倍**(P95 慢 3.4 倍),其中 64% 的输出花在推理链上
+
+**所以选型逻辑是:在效果没有可测差异的前提下,选最便宜最快的。**
+默认用 flash + 非思考;对延迟不敏感的离线场景可以保留思考模式。
+
+### 一个反直觉的观察
+
+**"换更大的模型"和"加长思考链"在这个任务上都没有带来收益。**
+
+原因不难解释:RAG 的答案就在给定的参考资料里,任务本质是**抽取 + 忠实复述**,
+不是**推理**。思考链让模型有时间"发挥",而发挥恰恰是这道题不需要的能力 ——
+它的上限由检索质量和闸门决定,不由模型 IQ 决定。
+
+这和上面「检索指标好 ≠ 端到端好」是同一件事的两面:
+**瓶颈在检索与闸门,不在生成模型。** 所以我后面的优化方向是扩检索评测、调闸门阈值,
+而不是换 pro。
+
+> 面试话术:
+> 「我对比过 flash / pro / 关闭思考三组。效果上三组只差 3 条样本,是噪声;
+> 但 pro 多花 70% token、慢 3 倍多。所以我的结论不是'哪个模型更好',
+> 而是**这个任务上模型能力已经饱和了** —— 瓶颈在检索层和闸门,
+> 换模型不如把检索评测扩样本。」
 
 ---
 
@@ -198,7 +247,7 @@ BGE-M3 首次加载要几十秒,如果放在第一次 `search_knowledge` 里,
 
 ## 🔍 这个项目最值得看的部分
 
-不是功能,是**调试过程**。开发中定位并修复了八个真实缺陷,全部是跑评测 / 跑测试跑出来的:
+不是功能,是**调试过程**。开发中定位并修复了九个真实缺陷,全部是跑评测 / 跑测试跑出来的:
 
 | # | 缺陷 | 症状 | 修复 |
 |---|---|---|---|
@@ -210,6 +259,7 @@ BGE-M3 首次加载要几十秒,如果放在第一次 `search_knowledge` 里,
 | 6 | 多跳候选片段用原问题算覆盖率 | 库内多跳题被误拒(覆盖率 0.489 < 阈值 0.5),Agent 反而不如单轮基线 | 覆盖率取「原问题与各子问题的最大值」 |
 | 7 | `add_messages` 按 id 去重 | 同一消息对象重复入图被当成"更新"而非"追加",循环提前结束且**不报错** | 每次返回新 id 的消息副本 |
 | 8 | 40 条样本上"hybrid 的 MRR 最高" | 扩到 217 条后被推翻:hybrid Recall@5 最高,但 top-1 精度和 MRR 都不如纯向量 | 扩样本 + 分类报指标,并把"小样本排名结论不稳健"写进文档 |
+| 9 | 关闭思考模式用错参数 | `enable_thinking=false` 传了**不报错也不生效**,推理 token 照样产生(实测 63 个) | 改用 `thinking={"type":"disabled"}`,并用 `usage.reasoning_tokens` 做断言 |
 
 ---
 
@@ -282,6 +332,7 @@ hook 内部用 `git rev-parse --show-toplevel` 定位仓库根,不硬编码绝�
 | 检索 | **自研**混合检索 · BM25 · RRF 融合 · BGE-M3(sentence-transformers,1024 维) |
 | Agent 编排 | **LangGraph**(StateGraph / 条件边 / 消息 reducer)· ReAct 循环;另保留自研轻量循环做 A/B |
 | 工具协议 | **MCP**(Python SDK 2.x / stdio 传输)· 工具定义与 LLM function calling 共用一份 schema |
+| 模型层 | DeepSeek V4(flash / pro 可切)· 思考模式可关 · 实测对比后选 flash 非思考 |
 | 生成 | OpenAI 兼容协议(DeepSeek / 通义 / Ollama 可换)· JSON Schema 结构化输出 |
 | 工程 | Git · GitHub Actions · pytest · k6 压测 |
 
@@ -368,6 +419,10 @@ python -m eval.calibrate_per_mode
 # 编排层 A/B 对照(LangGraph vs 自研轻量,需要 LLM Key)
 python -m eval.run_agent_ab --limit 5    # 先跑 5 条验证链路
 python -m eval.run_agent_ab              # 完整 40 条(约 9 分钟)
+
+# 模型选型对比(3 组 × 40 条,约 7 分钟)
+python -m eval.run_model_compare --limit 5   # 先验证链路
+python -m eval.run_model_compare
 
 # MCP Server 自检(走 stdio + JSON-RPC,和第三方客户端同一路径)
 python -m app.mcp_client
@@ -565,9 +620,10 @@ rag-qa-system/
 │   ├── run_retrieval_eval.py  检索层评测(不依赖 LLM,分类报指标)
 │   ├── build_retrieval_dataset_v2.py  生成 217 条检索评测集(LLM 出题 + 自检)
 │   ├── run_agent_ab.py        **编排层 A/B 对照**(LangGraph vs 自研)
+│   ├── run_model_compare.py   **模型选型对比**(flash / pro / 关闭思考)
 │   ├── calibrate_thresholds.py 全局阈值标定
 │   └── calibrate_per_mode.py  分模式阈值标定
-├── tests/               单元测试(104 个)
+├── tests/               单元测试(109 个)
 │   ├── test_retrieval.py  检索层 + 并发安全回归
 │   ├── test_llm.py        JSON 解析容错 + 引用校验
 │   ├── test_chunking.py   切分逻辑
@@ -588,7 +644,7 @@ rag-qa-system/
 ## 🧪 测试
 
 ```bash
-python -m pytest tests/ -v        # 104 个单元测试,约 9 秒(不含 MCP 端到端)
+python -m pytest tests/ -v        # 109 个单元测试,约 11 秒(不含 MCP 端到端)
 ```
 
 **测试重点不是"覆盖率",而是三类高价值场景:**
@@ -626,6 +682,8 @@ async def request(vec):
   不是人工标注;8 条自检未通过的样本已标注出来,但自动标注本身的偏差仍在
 - 关键词覆盖率与语义相关度的阈值是网格搜索标定的,只在本知识库上验证过,
   换文档集需要重新标定
+- 模型对比只有 2 个可用模型(同网关下的 flash / pro),没有覆盖 Qwen / GLM / 本地开源模型;
+  三组效果差异落在 3 条样本内,属于噪声,不构成"哪个模型更好"的结论
 - Agent 的复杂度判定只在 40 条评测集上验证过;多跳拆解质量依赖模型,
   拆太窄时靠"回退原问题重试"兜底,不是每次都拆得好
 - 目前只支持单轮问答,没有多轮对话上下文与查询改写(query rewriting)
@@ -635,7 +693,6 @@ async def request(vec):
 ## 待扩展
 
 - MCP Server 走 SSE / Streamable HTTP 传输,支持远程多客户端共享一个索引进程
-- 模型选型对比:同一套评测跑 3 个模型,出效果 / 延迟 / 成本对照表
 - 增加多轮对话与查询改写(query rewriting)
 - 检索层向量化(FAISS / numpy 矩阵乘法),支撑更大规模知识库
 - 引入 Reranker 模型做精排
