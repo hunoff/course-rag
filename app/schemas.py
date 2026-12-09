@@ -92,6 +92,10 @@ class EvalCase(BaseModel):
         default_factory=list, description="答案中应包含的关键点,用于判定答对与否"
     )
     should_refuse: bool = Field(default=False, description="是否属于知识库外问题,用于测拒答")
+    category: str = Field(
+        default="single_hop",
+        description="题型:single_hop / multi_hop / out_of_scope / adversarial",
+    )
     note: str | None = None
 
 
@@ -104,8 +108,13 @@ class EvalResult(BaseModel):
     keyword_hit: bool
     should_refuse: bool
     correctly_refused: bool
+    # 系统实际有没有拒答。和 correctly_refused 是两个维度:
+    # correctly_refused 是"判对了没有",refused 是"做了什么动作"。
+    # 算拒答 precision/recall 需要后者(拒了但拒错了 = 误拒)。
+    refused: bool = False
     confidence: float
     citations_count: int
+    category: str = "single_hop"
 
 
 class EvalReport(BaseModel):

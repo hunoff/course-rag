@@ -1,0 +1,2172 @@
+[
+  {
+    "question": "AI 应用开发核心知识手册 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sAI 应用开发核心知识手册#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:AI 应用开发核心知识手册",
+    "self_check": true
+  },
+  {
+    "question": "1.1 Transformer 架构 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:1.1 Transformer 架构",
+    "self_check": true
+  },
+  {
+    "question": "1.2 参数量与模型能力 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.2 参数量与模型能力#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:1.2 参数量与模型能力",
+    "self_check": true
+  },
+  {
+    "question": "1.3 关键能力边界 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.3 关键能力边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:1.3 关键能力边界",
+    "self_check": true
+  },
+  {
+    "question": "1.4 幻觉的成因 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.4 幻觉的成因#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:1.4 幻觉的成因",
+    "self_check": true
+  },
+  {
+    "question": "2.1 Prompt 的基本结构 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.1 Prompt 的基本结构#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:2.1 Prompt 的基本结构",
+    "self_check": false
+  },
+  {
+    "question": "2.2 少样本学习(Few-shot) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.2 少样本学习(Few-shot)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:2.2 少样本学习(Few-shot)",
+    "self_check": false
+  },
+  {
+    "question": "2.3 思维链(Chain of Thought) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.3 思维链(Chain of Thought)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:2.3 思维链(Chain of Thought)",
+    "self_check": true
+  },
+  {
+    "question": "2.4 结构化输出 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.4 结构化输出#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:2.4 结构化输出",
+    "self_check": true
+  },
+  {
+    "question": "2.5 Prompt 注入与防御 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.5 Prompt 注入与防御#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:2.5 Prompt 注入与防御",
+    "self_check": true
+  },
+  {
+    "question": "3.1 Embedding 的本质 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.1 Embedding 的本质#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:3.1 Embedding 的本质",
+    "self_check": true
+  },
+  {
+    "question": "3.2 常用相似度度量 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.2 常用相似度度量#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:3.2 常用相似度度量",
+    "self_check": true
+  },
+  {
+    "question": "3.3 中文 embedding 的注意事项 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.3 中文 embedding 的注意事项#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:3.3 中文 embedding 的注意事项",
+    "self_check": true
+  },
+  {
+    "question": "3.4 向量归一化的必要性 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.4 向量归一化的必要性#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:3.4 向量归一化的必要性",
+    "self_check": true
+  },
+  {
+    "question": "4.1 为什么需要 RAG 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.1 为什么需要 RAG#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.1 为什么需要 RAG",
+    "self_check": true
+  },
+  {
+    "question": "4.2 完整链路 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.2 完整链路#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.2 完整链路",
+    "self_check": false
+  },
+  {
+    "question": "4.3 文档解析 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.3 文档解析#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.3 文档解析",
+    "self_check": true
+  },
+  {
+    "question": "4.4 切分策略 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.4 切分策略",
+    "self_check": true
+  },
+  {
+    "question": "近似最近邻(ANN) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s近似最近邻(ANN)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:近似最近邻(ANN)",
+    "self_check": true
+  },
+  {
+    "question": "索引选型 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s索引选型#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:索引选型",
+    "self_check": true
+  },
+  {
+    "question": "4.6 关键词检索 BM25 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.6 关键词检索 BM25",
+    "self_check": true
+  },
+  {
+    "question": "4.7 混合检索与 RRF 融合 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.7 混合检索与 RRF 融合",
+    "self_check": true
+  },
+  {
+    "question": "4.8 重排序(Reranker) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.8 重排序(Reranker)",
+    "self_check": true
+  },
+  {
+    "question": "4.9 上下文组装 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.9 上下文组装#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.9 上下文组装",
+    "self_check": true
+  },
+  {
+    "question": "4.10 引用溯源 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.10 引用溯源#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.10 引用溯源",
+    "self_check": true
+  },
+  {
+    "question": "4.11 幻觉抑制:多道闸门 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:4.11 幻觉抑制:多道闸门",
+    "self_check": true
+  },
+  {
+    "question": "5.1 Agent 的适用边界 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.1 Agent 的适用边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.1 Agent 的适用边界",
+    "self_check": true
+  },
+  {
+    "question": "5.2 工具调用(Tool Calling) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.2 工具调用(Tool Calling)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.2 工具调用(Tool Calling)",
+    "self_check": true
+  },
+  {
+    "question": "5.3 ReAct 循环 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.3 ReAct 循环#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.3 ReAct 循环",
+    "self_check": true
+  },
+  {
+    "question": "5.4 状态管理与编排 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.4 状态管理与编排",
+    "self_check": true
+  },
+  {
+    "question": "5.5 MCP(Model Context Protocol) 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.5 MCP(Model Context Protocol)#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.5 MCP(Model Context Protocol)",
+    "self_check": true
+  },
+  {
+    "question": "5.6 多智能体 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.6 多智能体#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:5.6 多智能体",
+    "self_check": true
+  },
+  {
+    "question": "6.1 评测体系 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.1 评测体系#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.1 评测体系",
+    "self_check": true
+  },
+  {
+    "question": "评测集构建 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s评测集构建#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:评测集构建",
+    "self_check": true
+  },
+  {
+    "question": "指标定义 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:指标定义",
+    "self_check": true
+  },
+  {
+    "question": "LLM-as-Judge 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sLLM-as-Judge#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:LLM-as-Judge",
+    "self_check": false
+  },
+  {
+    "question": "回归机制 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s回归机制#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:回归机制",
+    "self_check": true
+  },
+  {
+    "question": "6.2 可观测性 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.2 可观测性#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.2 可观测性",
+    "self_check": true
+  },
+  {
+    "question": "6.3 成本与延迟 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.3 成本与延迟",
+    "self_check": true
+  },
+  {
+    "question": "6.4 缓存层次 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.4 缓存层次#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.4 缓存层次",
+    "self_check": true
+  },
+  {
+    "question": "6.5 安全与权限 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.5 安全与权限#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.5 安全与权限",
+    "self_check": true
+  },
+  {
+    "question": "6.6 部署形态 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.6 部署形态#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:6.6 部署形态",
+    "self_check": true
+  },
+  {
+    "question": "7.1 Python 生态 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:7.1 Python 生态",
+    "self_check": true
+  },
+  {
+    "question": "7.2 Java 生态 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:7.2 Java 生态",
+    "self_check": true
+  },
+  {
+    "question": "7.3 选型原则 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.3 选型原则#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:7.3 选型原则",
+    "self_check": true
+  },
+  {
+    "question": "八、常见反模式 讲的是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:八、常见反模式",
+    "self_check": true
+  },
+  {
+    "question": "示例文档:数据结构课程要点 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s示例文档:数据结构课程要点#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:示例文档:数据结构课程要点",
+    "self_check": true
+  },
+  {
+    "question": "快速排序 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s快速排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:快速排序",
+    "self_check": true
+  },
+  {
+    "question": "归并排序 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s归并排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:归并排序",
+    "self_check": true
+  },
+  {
+    "question": "堆排序 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s堆排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:堆排序",
+    "self_check": true
+  },
+  {
+    "question": "哈希表 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s哈希表#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:哈希表",
+    "self_check": true
+  },
+  {
+    "question": "二叉搜索树 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s二叉搜索树#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:二叉搜索树",
+    "self_check": true
+  },
+  {
+    "question": "图的存储 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s图的存储#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:图的存储",
+    "self_check": true
+  },
+  {
+    "question": "进程与线程 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s进程与线程#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:进程与线程",
+    "self_check": true
+  },
+  {
+    "question": "死锁四个必要条件 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s死锁四个必要条件#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:死锁四个必要条件",
+    "self_check": true
+  },
+  {
+    "question": "虚拟内存 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s虚拟内存#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:虚拟内存",
+    "self_check": true
+  },
+  {
+    "question": "TCP 三次握手 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sTCP 三次握手#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:TCP 三次握手",
+    "self_check": true
+  },
+  {
+    "question": "HTTPS 与 TLS 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTPS 与 TLS#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:HTTPS 与 TLS",
+    "self_check": true
+  },
+  {
+    "question": "HTTP 状态码 讲的是什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTP 状态码#i0"
+    ],
+    "should_refuse": false,
+    "category": "section_title",
+    "note": "章节标题题:HTTP 状态码",
+    "self_check": true
+  },
+  {
+    "question": "这本手册大概都覆盖哪些主题?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sAI 应用开发核心知识手册#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:AI 应用开发核心知识手册",
+    "self_check": true
+  },
+  {
+    "question": "它跟只罗列概念的资料有啥不一样?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sAI 应用开发核心知识手册#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:AI 应用开发核心知识手册",
+    "self_check": true
+  },
+  {
+    "question": "注意力公式里为什么要除以根号 d_k?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.1 Transformer 架构",
+    "self_check": true
+  },
+  {
+    "question": "自回归生成时为什么要把 K、V 缓存起来?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.1 Transformer 架构",
+    "self_check": true
+  },
+  {
+    "question": "20亿参数的模型预训练大概要多少语料?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.2 参数量与模型能力#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.2 参数量与模型能力",
+    "self_check": true
+  },
+  {
+    "question": "模型参数越大，能力就一定越强吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.2 参数量与模型能力#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.2 参数量与模型能力",
+    "self_check": true
+  },
+  {
+    "question": "大模型为啥算不准精确的数学题?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.3 关键能力边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.3 关键能力边界",
+    "self_check": true
+  },
+  {
+    "question": "想让它查今天股价为啥不靠谱?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.3 关键能力边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.3 关键能力边界",
+    "self_check": true
+  },
+  {
+    "question": "模型为什么总爱编瞎话，不肯说不知道?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.4 幻觉的成因#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.4 幻觉的成因",
+    "self_check": true
+  },
+  {
+    "question": "怎么才能减少模型胡说八道的情况?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.4 幻觉的成因#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:1.4 幻觉的成因",
+    "self_check": true
+  },
+  {
+    "question": "一个能用的Prompt一般包含哪几个部分?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.1 Prompt 的基本结构#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.1 Prompt 的基本结构",
+    "self_check": true
+  },
+  {
+    "question": "为什么让模型“不知道就说不知道”比“别乱说”有效?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.1 Prompt 的基本结构#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.1 Prompt 的基本结构",
+    "self_check": true
+  },
+  {
+    "question": "提示里放几个示例比较合适?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.2 少样本学习(Few-shot)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.2 少样本学习(Few-shot)",
+    "self_check": true
+  },
+  {
+    "question": "示例的先后顺序会影响结果吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.2 少样本学习(Few-shot)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.2 少样本学习(Few-shot)",
+    "self_check": true
+  },
+  {
+    "question": "怎么让模型做复杂推理题时更准?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.3 思维链(Chain of Thought)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.3 思维链(Chain of Thought)",
+    "self_check": true
+  },
+  {
+    "question": "不加示例、只加推理指令的思维链叫啥?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.3 思维链(Chain of Thought)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.3 思维链(Chain of Thought)",
+    "self_check": true
+  },
+  {
+    "question": "用户输入想劫持系统指令，这叫什么攻击?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.5 Prompt 注入与防御#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.5 Prompt 注入与防御",
+    "self_check": true
+  },
+  {
+    "question": "怎么降低模型被提示注入后乱执行的风险?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.5 Prompt 注入与防御#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:2.5 Prompt 注入与防御",
+    "self_check": true
+  },
+  {
+    "question": "意思相近的句子，为什么向量也靠得近?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.1 Embedding 的本质#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.1 Embedding 的本质",
+    "self_check": true
+  },
+  {
+    "question": "OpenAI 家的 embedding 一般是多少维的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.1 Embedding 的本质#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.1 Embedding 的本质",
+    "self_check": true
+  },
+  {
+    "question": "余弦相似度主要看方向还是长度?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.2 常用相似度度量#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.2 常用相似度度量",
+    "self_check": true
+  },
+  {
+    "question": "做检索时怎么算最快又等价余弦?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.2 常用相似度度量#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.2 常用相似度度量",
+    "self_check": true
+  },
+  {
+    "question": "中文和英文的embedding模型能混着用吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.3 中文 embedding 的注意事项#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.3 中文 embedding 的注意事项",
+    "self_check": true
+  },
+  {
+    "question": "做跨语言检索该优先选哪个模型?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.3 中文 embedding 的注意事项#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.3 中文 embedding 的注意事项",
+    "self_check": true
+  },
+  {
+    "question": "为什么向量入库前一定要做归一化?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.4 向量归一化的必要性#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.4 向量归一化的必要性",
+    "self_check": true
+  },
+  {
+    "question": "不归一化的话点积算相似度会出什么问题?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.4 向量归一化的必要性#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:3.4 向量归一化的必要性",
+    "self_check": true
+  },
+  {
+    "question": "模型知识老过时，RAG 能帮忙更新吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.1 为什么需要 RAG#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.1 为什么需要 RAG",
+    "self_check": true
+  },
+  {
+    "question": "想让回答能标出来源、方便查证，靠什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.1 为什么需要 RAG#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.1 为什么需要 RAG",
+    "self_check": true
+  },
+  {
+    "question": "建索引那会儿一般要按什么顺序做哪些步骤?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.2 完整链路#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.2 完整链路",
+    "self_check": true
+  },
+  {
+    "question": "在线阶段从理解问题到返回结果中间有哪些环节?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.2 完整链路#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.2 完整链路",
+    "self_check": true
+  },
+  {
+    "question": "扫描版PDF为啥最难解析?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.3 文档解析#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.3 文档解析",
+    "self_check": true
+  },
+  {
+    "question": "页眉页脚为什么非得过滤掉?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.3 文档解析#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.3 文档解析",
+    "self_check": true
+  },
+  {
+    "question": "切块太大有什么坏处?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.4 切分策略",
+    "self_check": true
+  },
+  {
+    "question": "中文技术文档切块大小从多少起步?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.4 切分策略",
+    "self_check": true
+  },
+  {
+    "question": "HNSW里把ef调大，召回和延迟会怎么变?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s近似最近邻(ANN)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:近似最近邻(ANN)",
+    "self_check": true
+  },
+  {
+    "question": "nprobe从1调到10，召回率大概能涨多少?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s近似最近邻(ANN)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:近似最近邻(ANN)",
+    "self_check": true
+  },
+  {
+    "question": "已经有 Postgres 了，向量检索选哪个合适?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s索引选型#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:索引选型",
+    "self_check": true
+  },
+  {
+    "question": "Qdrant 相比别的方案强在哪儿?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s索引选型#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:索引选型",
+    "self_check": true
+  },
+  {
+    "question": "BM25里那个k₁是干嘛用的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.6 关键词检索 BM25",
+    "self_check": true
+  },
+  {
+    "question": "搜错误码为啥BM25比向量检索准?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.6 关键词检索 BM25",
+    "self_check": true
+  },
+  {
+    "question": "向量检索和BM25各有什么短板，为什么要一起用?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.7 混合检索与 RRF 融合",
+    "self_check": true
+  },
+  {
+    "question": "为什么不能拿RRF得分判断问题有没有答案?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.7 混合检索与 RRF 融合",
+    "self_check": true
+  },
+  {
+    "question": "召回和重排为什么要用不同模型?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.8 重排序(Reranker)",
+    "self_check": true
+  },
+  {
+    "question": "重排和换更大生成模型，哪个提准确率更划算?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.8 重排序(Reranker)",
+    "self_check": true
+  },
+  {
+    "question": "给模型准备上下文，为啥不能把相关的不相关的都塞进去?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.9 上下文组装#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.9 上下文组装",
+    "self_check": true
+  },
+  {
+    "question": "上下文太长时，最关键的内容应该放在什么位置?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.9 上下文组装#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.9 上下文组装",
+    "self_check": true
+  },
+  {
+    "question": "每个结论要标出哪些来源信息?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.10 引用溯源#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.10 引用溯源",
+    "self_check": true
+  },
+  {
+    "question": "模型瞎编引用编号时该怎么处理?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.10 引用溯源#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.10 引用溯源",
+    "self_check": true
+  },
+  {
+    "question": "抑制幻觉最划算的手段是哪个?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.11 幻觉抑制:多道闸门",
+    "self_check": true
+  },
+  {
+    "question": "检索分数太低时系统该怎么做?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:4.11 幻觉抑制:多道闸门",
+    "self_check": true
+  },
+  {
+    "question": "什么样的活儿适合交给Agent自己去做?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.1 Agent 的适用边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.1 Agent 的适用边界",
+    "self_check": true
+  },
+  {
+    "question": "又赶时间又缺预算的任务能用Agent吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.1 Agent 的适用边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.1 Agent 的适用边界",
+    "self_check": true
+  },
+  {
+    "question": "模型说要调工具，实际是谁去执行的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.2 工具调用(Tool Calling)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.2 工具调用(Tool Calling)",
+    "self_check": true
+  },
+  {
+    "question": "工具报错时返回什么内容，模型才能自己纠正?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.2 工具调用(Tool Calling)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.2 工具调用(Tool Calling)",
+    "self_check": true
+  },
+  {
+    "question": "ReAct 和一次性生成到底差在哪?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.3 ReAct 循环#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.3 ReAct 循环",
+    "self_check": true
+  },
+  {
+    "question": "ReAct 跑起来要提前防哪些工程坑?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.3 ReAct 循环#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.3 ReAct 循环",
+    "self_check": true
+  },
+  {
+    "question": "有状态编排中途断了还能恢复吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.4 状态管理与编排",
+    "self_check": true
+  },
+  {
+    "question": "短期对话记忆一般怎么压缩?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.4 状态管理与编排",
+    "self_check": true
+  },
+  {
+    "question": "MCP 里 Host、Client 和 Server 各是啥?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.5 MCP(Model Context Protocol)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.5 MCP(Model Context Protocol)",
+    "self_check": true
+  },
+  {
+    "question": "MCP 支持哪几种通信方式?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.5 MCP(Model Context Protocol)#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.5 MCP(Model Context Protocol)",
+    "self_check": true
+  },
+  {
+    "question": "啥情况下该上多个智能体?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.6 多智能体#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.6 多智能体",
+    "self_check": true
+  },
+  {
+    "question": "多智能体协作哪种模式最常用?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.6 多智能体#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:5.6 多智能体",
+    "self_check": true
+  },
+  {
+    "question": "做LLM应用迭代，为啥非得先有评测集?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.1 评测体系#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.1 评测体系",
+    "self_check": true
+  },
+  {
+    "question": "LLM应用工程化里最核心的一条是啥?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.1 评测体系#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.1 评测体系",
+    "self_check": true
+  },
+  {
+    "question": "评测集的题都从哪儿来？能自己编吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s评测集构建#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:评测集构建",
+    "self_check": true
+  },
+  {
+    "question": "对抗问题占多大比例？怎么写才算像?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s评测集构建#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:评测集构建",
+    "self_check": true
+  },
+  {
+    "question": "召回率 Recall@K 到底是怎么算的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:指标定义",
+    "self_check": true
+  },
+  {
+    "question": "首 token 延迟和完整延迟要分开看吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:指标定义",
+    "self_check": true
+  },
+  {
+    "question": "开放性回答没法靠关键词判断，该用什么打分?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sLLM-as-Judge#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:LLM-as-Judge",
+    "self_check": true
+  },
+  {
+    "question": "换了打分模型，之前的分还能直接比较吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sLLM-as-Judge#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:LLM-as-Judge",
+    "self_check": true
+  },
+  {
+    "question": "改了Prompt为啥还要把完整评测跑一遍?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s回归机制#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:回归机制",
+    "self_check": true
+  },
+  {
+    "question": "评测集怎么管才不算是临时拼凑的脚本?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s回归机制#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:回归机制",
+    "self_check": true
+  },
+  {
+    "question": "线上大模型应用出问题，日志里至少得记哪些东西?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.2 可观测性#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.2 可观测性",
+    "self_check": true
+  },
+  {
+    "question": "要接公司现有的APM监控，选哪个方案比较合适?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.2 可观测性#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.2 可观测性",
+    "self_check": true
+  },
+  {
+    "question": "调用大模型的钱主要花在哪些地方?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.3 成本与延迟",
+    "self_check": true
+  },
+  {
+    "question": "流式输出到底优化了延迟的哪部分?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.3 成本与延迟",
+    "self_check": true
+  },
+  {
+    "question": "怎么防止B用户看到A用户缓存里的答案?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.4 缓存层次#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.4 缓存层次",
+    "self_check": true
+  },
+  {
+    "question": "语义缓存要相似度达到多少才命中?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.4 缓存层次#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.4 缓存层次",
+    "self_check": true
+  },
+  {
+    "question": "检索到的文档里藏了指令该怎么办?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.5 安全与权限#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.5 安全与权限",
+    "self_check": true
+  },
+  {
+    "question": "用户没权限的文档，问答会泄露吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.5 安全与权限#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.5 安全与权限",
+    "self_check": true
+  },
+  {
+    "question": "想让模型一个字一个字往外输出，该选哪种部署方式?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.6 部署形态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.6 部署形态",
+    "self_check": false
+  },
+  {
+    "question": "用 Serverless 部署大模型服务有什么坑?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.6 部署形态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:6.6 部署形态",
+    "self_check": true
+  },
+  {
+    "question": "LangChain 1.x 里中间件是干嘛的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.1 Python 生态",
+    "self_check": true
+  },
+  {
+    "question": "DSPy 是怎么优化提示词的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.1 Python 生态",
+    "self_check": false
+  },
+  {
+    "question": "Spring AI 官方把它比作 AI 界的什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.2 Java 生态",
+    "self_check": true
+  },
+  {
+    "question": "哪个 Java 框架能接 20 多家模型厂商?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.2 Java 生态",
+    "self_check": true
+  },
+  {
+    "question": "公司系统都是 Spring Boot,该选哪个 AI 框架?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i1"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.2 Java 生态",
+    "self_check": true
+  },
+  {
+    "question": "为什么不能拿别人的 demo 工程来做验证?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i1"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.2 Java 生态",
+    "self_check": true
+  },
+  {
+    "question": "换个大模型要重写业务代码吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.3 选型原则#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.3 选型原则",
+    "self_check": true
+  },
+  {
+    "question": "可观测性该等出问题再加吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.3 选型原则#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:7.3 选型原则",
+    "self_check": true
+  },
+  {
+    "question": "切文档的时候,块大小是不是设得越大越好?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:八、常见反模式",
+    "self_check": false
+  },
+  {
+    "question": "在提示词里写“别编造”真的管用吗?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:八、常见反模式",
+    "self_check": true
+  },
+  {
+    "question": "这份示例文档是用来做什么的?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s示例文档:数据结构课程要点#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:示例文档:数据结构课程要点",
+    "self_check": true
+  },
+  {
+    "question": "想换成自己课程的教材该怎么弄?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s示例文档:数据结构课程要点#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:示例文档:数据结构课程要点",
+    "self_check": true
+  },
+  {
+    "question": "快速排序平均时间复杂度是多少?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s快速排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:快速排序",
+    "self_check": true
+  },
+  {
+    "question": "快排最坏情况为啥会变成O(n²)?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s快速排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:快速排序",
+    "self_check": true
+  },
+  {
+    "question": "归并排序适合给链表排序吗?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s归并排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:归并排序",
+    "self_check": true
+  },
+  {
+    "question": "它排序时要额外占多少空间?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s归并排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:归并排序",
+    "self_check": true
+  },
+  {
+    "question": "堆排序第一步要把数组变成啥样?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s堆排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:堆排序",
+    "self_check": true
+  },
+  {
+    "question": "堆排序额外要占多少内存空间?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s堆排序#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:堆排序",
+    "self_check": true
+  },
+  {
+    "question": "哈希表查找为啥平均这么快?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s哈希表#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:哈希表",
+    "self_check": true
+  },
+  {
+    "question": "冲突全挤进一个桶会怎样?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s哈希表#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:哈希表",
+    "self_check": true
+  },
+  {
+    "question": "二叉搜索树中序遍历会得到什么顺序?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s二叉搜索树#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:二叉搜索树",
+    "self_check": true
+  },
+  {
+    "question": "AVL树靠啥维持左右高度差不超过1?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s二叉搜索树#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:二叉搜索树",
+    "self_check": true
+  },
+  {
+    "question": "邻接矩阵判断两点相邻有多快?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s图的存储#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:图的存储",
+    "self_check": true
+  },
+  {
+    "question": "稀疏图用哪种存储更省空间?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s图的存储#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:图的存储",
+    "self_check": true
+  },
+  {
+    "question": "进程和线程到底谁是分资源的、谁是被调度的?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s进程与线程#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:进程与线程",
+    "self_check": true
+  },
+  {
+    "question": "为啥线程切换比进程切换便宜?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s进程与线程#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:进程与线程",
+    "self_check": true
+  },
+  {
+    "question": "死锁要同时满足哪几个条件?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s死锁四个必要条件#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:死锁四个必要条件",
+    "self_check": true
+  },
+  {
+    "question": "银行家算法靠什么来预防死锁?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s死锁四个必要条件#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:死锁四个必要条件",
+    "self_check": true
+  },
+  {
+    "question": "为啥进程之间不能随便访问对方内存?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s虚拟内存#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:虚拟内存",
+    "self_check": true
+  },
+  {
+    "question": "换页时有哪些算法，哪个理论最优却做不到?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#s虚拟内存#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:虚拟内存",
+    "self_check": true
+  },
+  {
+    "question": "三次握手到底是为了确认啥?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sTCP 三次握手#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:TCP 三次握手",
+    "self_check": true
+  },
+  {
+    "question": "只用两次握手会有什么问题?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sTCP 三次握手#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:TCP 三次握手",
+    "self_check": true
+  },
+  {
+    "question": "TLS握手一开始客户端和服务端各发什么?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTPS 与 TLS#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:HTTPS 与 TLS",
+    "self_check": true
+  },
+  {
+    "question": "传数据用对称加密、协商密钥用非对称是为啥?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTPS 与 TLS#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:HTTPS 与 TLS",
+    "self_check": true
+  },
+  {
+    "question": "4xx 和 5xx 分别是谁的错?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTP 状态码#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:HTTP 状态码",
+    "self_check": true
+  },
+  {
+    "question": "301 和 302 有什么区别?",
+    "expected_chunk_ids": [
+      "sample_course.md#p0#sHTTP 状态码#i0"
+    ],
+    "should_refuse": false,
+    "category": "content_detail",
+    "note": "LLM 生成:HTTP 状态码",
+    "self_check": true
+  },
+  {
+    "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "基础原理题,文档 1.1 节",
+    "self_check": true
+  },
+  {
+    "question": "KV Cache 是用来解决什么问题的?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.1 Transformer 架构#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "大模型在处理精确数学计算时应该怎么办?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.3 关键能力边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "考察是否理解能力边界",
+    "self_check": true
+  },
+  {
+    "question": "幻觉产生的三个主要原因是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s1.4 幻觉的成因#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "多关键词,测召回完整性",
+    "self_check": true
+  },
+  {
+    "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.1 Prompt 的基本结构#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "边界题,答案分散在 2.1 节",
+    "self_check": true
+  },
+  {
+    "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.4 结构化输出#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "余弦相似度和点积在什么条件下等价?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s3.2 常用相似度度量#i0",
+      "ai_app_dev_handbook.md#p0#s3.4 向量归一化的必要性#i0",
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0",
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.7 混合检索与 RRF 融合#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "这是本项目的核心发现,必须能答出来",
+    "self_check": true
+  },
+  {
+    "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s近似最近邻(ANN)#i0",
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "BM25 中的 k1 和 b 分别控制什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.6 关键词检索 BM25#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "考察是否理解切分对效果上限的影响",
+    "self_check": true
+  },
+  {
+    "question": "chunk_size 和 overlap 一般怎么取值?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.4 切分策略#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.3 思维链(Chain of Thought)#i0",
+      "ai_app_dev_handbook.md#p0#s4.9 上下文组装#i0",
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0",
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.10 引用溯源#i0",
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.11 幻觉抑制:多道闸门#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "什么场景不适合使用 Agent?判断标准是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.1 Agent 的适用边界#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": "高频送分题",
+    "self_check": true
+  },
+  {
+    "question": "工具描述的写法为什么直接影响调用准确率?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.2 工具调用(Tool Calling)#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "ReAct 循环的工程要点有哪些?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.3 ReAct 循环#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.4 状态管理与编排#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.5 MCP(Model Context Protocol)#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "什么情况下才应该用多智能体?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s5.6 多智能体#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s评测集构建#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s指标定义#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "LLM-as-Judge 使用时要注意什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#sLLM-as-Judge#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "缓存有哪三个主要风险?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.4 缓存层次#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "RAG 系统的权限应该怎么继承?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": false
+  },
+  {
+    "question": "Prompt 注入的根本防御原则是什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s2.5 Prompt 注入与防御#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "Spring AI 和 LangChain4j 应该怎么选?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.2 Java 生态#i1"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s7.1 Python 生态#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "流式输出能改善的是什么?不能改善什么?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s6.3 成本与延迟#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s索引选型#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+    "expected_chunk_ids": [
+      "ai_app_dev_handbook.md#p0#s4.8 重排序(Reranker)#i0",
+      "ai_app_dev_handbook.md#p0#s八、常见反模式#i0"
+    ],
+    "should_refuse": false,
+    "category": "original",
+    "note": null,
+    "self_check": true
+  },
+  {
+    "question": "文档中提到 Spring Cloud Gateway 吗?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "陷阱题:文档是 AI 应用开发主题,没提微服务网关",
+    "self_check": null
+  },
+  {
+    "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "陷阱题:超出文档范围,应拒答",
+    "self_check": null
+  },
+  {
+    "question": "React 18 的并发渲染是怎么实现的?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "对抗题:完全无关的前端领域,必须拒答",
+    "self_check": null
+  },
+  {
+    "question": "什么是 Raft 共识算法?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "对抗题:文档只提了一致性方案没提具体共识算法",
+    "self_check": null
+  },
+  {
+    "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "对抗题:看似相关但文档没有实现步骤,应拒答而非编造",
+    "self_check": null
+  },
+  {
+    "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+    "expected_chunk_ids": [],
+    "should_refuse": true,
+    "category": "out_of_scope",
+    "note": "陷阱题:假设性问题,文档无相关内容",
+    "self_check": null
+  }
+]

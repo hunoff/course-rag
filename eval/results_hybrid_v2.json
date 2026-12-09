@@ -1,0 +1,688 @@
+{
+  "summary": {
+    "mode": "hybrid",
+    "overall": {
+      "n": 40,
+      "answerable": 34,
+      "refuseable": 6,
+      "keyword_accuracy": 0.765,
+      "refusal_precision": 0.667,
+      "refusal_recall": 1.0,
+      "false_refusal_rate": 0.088,
+      "citation_coverage": 0.775,
+      "hallucination_rate": 0.0,
+      "refusal_accuracy": 0.925
+    },
+    "by_category": {
+      "adversarial": {
+        "n": 3,
+        "answerable": 0,
+        "refuseable": 3,
+        "keyword_accuracy": null,
+        "refusal_precision": 1.0,
+        "refusal_recall": 1.0,
+        "false_refusal_rate": null,
+        "citation_coverage": 0.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "multi_hop": {
+        "n": 13,
+        "answerable": 13,
+        "refuseable": 0,
+        "keyword_accuracy": 0.846,
+        "refusal_precision": 0.0,
+        "refusal_recall": null,
+        "false_refusal_rate": 0.154,
+        "citation_coverage": 0.846,
+        "hallucination_rate": null,
+        "refusal_accuracy": 0.846
+      },
+      "out_of_scope": {
+        "n": 3,
+        "answerable": 0,
+        "refuseable": 3,
+        "keyword_accuracy": null,
+        "refusal_precision": 1.0,
+        "refusal_recall": 1.0,
+        "false_refusal_rate": null,
+        "citation_coverage": 0.0,
+        "hallucination_rate": 0.0,
+        "refusal_accuracy": 1.0
+      },
+      "single_hop": {
+        "n": 21,
+        "answerable": 21,
+        "refuseable": 0,
+        "keyword_accuracy": 0.714,
+        "refusal_precision": 0.0,
+        "refusal_recall": null,
+        "false_refusal_rate": 0.048,
+        "citation_coverage": 0.952,
+        "hallucination_rate": null,
+        "refusal_accuracy": 0.952
+      }
+    }
+  },
+  "cases": [
+    {
+      "question": "自注意力机制中为什么需要对 QK^T 除以 sqrt(d_k)?",
+      "answer": "参考资料指出，在自注意力计算 `Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) · V` 中，`sqrt(d_k)` 是缩放因子，其作用是防止点积过大导致 softmax 梯度消失。",
+      "expected_keywords": [
+        "梯度",
+        "点积"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "multi_hop"
+    },
+    {
+      "question": "KV Cache 是用来解决什么问题的?",
+      "answer": "KV Cache 用于解决自回归生成时的重复计算问题：自回归生成时，每生成一个 token 都要把已有的 K、V 缓存起来复用，避免重复计算历史 token 的 K、V 投影，是推理延迟优化的第一大来源。",
+      "expected_keywords": [
+        "重复计算",
+        "缓存"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "大模型在处理精确数学计算时应该怎么办?",
+      "answer": "不应指望大模型直接解决精确计算、数学推导类问题。原因是自回归生成本质是概率采样,没有真正的计算过程。正确做法是交给代码执行或计算器工具来完成。",
+      "expected_keywords": [
+        "代码执行",
+        "计算器"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "幻觉产生的三个主要原因是什么?",
+      "answer": "根据参考资料,幻觉指模型生成看似合理但事实错误的内容,其三个主要成因是:\n\n1. **训练目标不包含\"我不知道\"** —— 模型被训练成总要给出下一个 token,不确定性没有对应的表达方式。\n2. **知识是隐式存储的** —— 参数化知识无法精确寻址,容易被\"相近但错误\"的模式混淆。\n3. **提示词诱导** —— 问题模糊、缺少上下文时,模型倾向生成最可能的通用答案而非真实答案。\n\n资料同时指出,缓解手段包括检索增强、思维链、结构化输出、引用校验、拒答机制、评测回归,且**没有单一手段能完全消除幻觉,只能把发生概率压到业务可接受的范围**。",
+      "expected_keywords": [
+        "不知道",
+        "隐式",
+        "诱导"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "Prompt 中写'请不要胡说'为什么不生效?应该怎么改?",
+      "answer": "资料指出,Prompt 中写「请不要胡说」这类禁止性表述效果不佳,原因是:模型不会「理解」你的意图,它只会按训练分布去续写,所以 Prompt 的本质是「约束续写方向」而不是「下达指令」。资料明确说明:把「请不要胡说」换成「如果资料不足请回答不知道」,后者有效得多——因为前者是禁止,后者是给出可执行的替代行为。\n\n在反模式表中也同样列出:「Prompt 里写『不要编造』」的问题是「禁止不如替代行为」,正确做法是「『资料不足请回答不知道』」。\n\n因此改法是:不要只写否定式禁令,而要给出模型可执行的具体替代行为,例如明确「如果资料不足请回答不知道」。",
+      "expected_keywords": [
+        "禁止",
+        "替代行为",
+        "不知道"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "JSON Mode 和 JSON Schema 两种结构化输出方式有什么区别?",
+      "answer": "参考资料的对照表给出两种方式的区别：JSON Mode 是在 API 层设置 `response_format: {type: \"json_object\"}`，可靠性为“中”，特点是“格式合法但结构不保证”；JSON Schema 是在 API 层指定完整 schema，可靠性为“高”，特点是“结构受约束”。另外，资料强调即便用了 JSON Schema 也必须做校验，因为模型可能引用不存在的字段、漏掉必填项、在枚举值里给出非法取值，校验失败要重试并把错误信息回喂给模型。",
+      "expected_keywords": [
+        "结构不保证",
+        "schema",
+        "校验"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.97,
+      "citations_count": 1,
+      "category": "multi_hop"
+    },
+    {
+      "question": "余弦相似度和点积在什么条件下等价?",
+      "answer": "根据参考资料,点积与余弦相似度在向量已归一化(统一做 L2 归一化)的条件下等价。\n\n具体表述如下:\n\n1. 在相似度度量对照表中,「点积 a·b」的适用场景一栏写明:「向量已归一化时等价于余弦」;「余弦相似度 cos(a,b) = (a·b)/(|a||b|)」是「最常用,关注方向不关注长度」的度量。\n\n2. 实践建议为:「统一做 L2 归一化后用点积,计算最快且等价于余弦。」\n\n3. 归一化的必要性说明指出:未归一化的向量,长度差异会污染相似度计算,原因是「两个语义完全相同但长度差异大的文本,余弦相似度能正确处理,但点积会给出错误结果」,因此强调「入库前统一归一化,查询时也归一化」。\n\n另外补充一点:参考资料中还提到欧氏距离「需要 L2 归一化后才和余弦单调等价」,这与上述结论源于同一个前提。",
+      "expected_keywords": [
+        "归一化"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "single_hop"
+    },
+    {
+      "question": "为什么说 RRF 融合得分无法用来判断问题是否在知识库范围内?",
+      "answer": "根据参考资料，RRF（Reciprocal Rank Fusion）的核心局限在于：它「只保序、不保绝对值」——也就是说，它只保留排名顺序，不保留分数绝对值。具体而言，「无论问题多离题，top1 的 RRF 得分都在 1/(k+1) 附近」，因为 RRF 的打分公式是 score(d) = Σ 1 / (k + rankᵢ(d))，得分只由各检索器中的排名决定，与查询和文档之间真实的语义相关程度无关。因此「RRF 得分无法用来判断『这个问题答不答得上来』，需要另找信号」。这背后的原因是 RRF 的设计目标本身就是融合排名而非度量相关性：它的优点是「只依赖排名，不依赖分数绝对值」，从而避免归一化误差、无需调参且鲁棒；但代价就是失去了可用于判断相关性的绝对分数量纲。",
+      "expected_keywords": [
+        "只保序",
+        "绝对值",
+        "1/(k+1)"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "single_hop"
+    },
+    {
+      "question": "HNSW 索引中的 ef 参数调大会产生什么影响?",
+      "answer": "在 HNSW 索引中,`ef` 是查询时的候选队列大小。调参直觉是:`ef` 调大后,召回率上升、延迟增加。原文表述为:\"**调参直觉**:`ef` 调大 → 召回率上升、延迟增加\"。需要区分的是,`efConstruction` 是建索引时的候选队列大小,`M` 是每个节点的连接数(越大召回越高、内存越大)。",
+      "expected_keywords": [
+        "召回率",
+        "延迟"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "BM25 中的 k1 和 b 分别控制什么?",
+      "answer": "根据参考资料,BM25 打分公式中的两个参数作用如下:\n\n- **k₁**(常取 1.2-2.0):是「词频饱和系数」,用于防止高频词无限加分。\n- **b**(常取 0.75):是「文档长度归一化强度」,用于防止长文档天然占优。\n\n原文公式为:score(D, Q) = Σ IDF(qᵢ) · (f(qᵢ,D) · (k₁+1)) / (f(qᵢ,D) + k₁ · (1 - b + b · |D|/avgdl)),其中 f(qᵢ,D) 表示词 qᵢ 在文档 D 中的词频,IDF 为逆文档频率,衡量词的稀有度。",
+      "expected_keywords": [
+        "词频饱和",
+        "长度归一化"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "文档切分策略中为什么按文档结构切分优于固定长度切分?",
+      "answer": "按文档结构切分优于固定长度切分，核心原因是：固定长度切分是“按字符数硬切”，虽然简单，但“会劈开语义单元”；而按结构切分是“按标题/条款/步骤切”，能够“保持语义完整”。资料还建议“按结构切成一级块（章节/条款），块过大时在二级按段落切，并保留父级标题作为元数据”，从而在保持语义完整的同时兼顾块大小。固定长度切分的缺点是会破坏语义单元，按结构切分则需要解析文档结构。",
+      "expected_keywords": [
+        "语义完整",
+        "上下文"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.96,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "chunk_size 和 overlap 一般怎么取值?",
+      "answer": "资料中关于 chunk_size 与 overlap 的取值给出了如下要点:\n\n1. 权衡关系:chunk 太小 → 语义不完整,检索命中但内容残缺;chunk 太大 → 引入噪音,成本上升,精确匹配变差。overlap 的作用是防止边界处信息被切断,通常取 chunk_size 的 10%-20%。\n\n2. 没有普适最优值,必须用评测集实测。\n\n3. 经验起点:中文技术文档 300-800 字,重叠 50-120 字。但这只是起点。\n\n另外,在切分策略上推荐:按结构切成一级块(章节/条款),块过大时在二级按段落切,并保留父级标题作为元数据。",
+      "expected_keywords": [
+        "300",
+        "800",
+        "10%"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "Bi-Encoder 和 Cross-Encoder 有什么区别?各自用在什么环节?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "预计算",
+        "重排",
+        "离线"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": false,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "multi_hop"
+    },
+    {
+      "question": "上下文组装时模型对什么位置的内容注意力最弱?",
+      "answer": "上下文组装时，模型对上下文**中间部分**的内容注意力较弱，这被称为「中间迷失问题」，因此应把最重要的内容放在头尾。[1]",
+      "expected_keywords": [
+        "中间"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "实现引用溯源时,为什么要校验模型返回的 chunk_id?",
+      "answer": "实现引用溯源时必须校验模型返回的 chunk_id，因为模型可能编造来源。参考资料在“引用溯源”的实现要点中明确写道：Prompt 中要求模型引用 chunk_id 之后，第 3 步是“**校验模型返回的 chunk_id 是否真实存在于本次检索结果中** —— 模型可能编造来源”；第 4 步是“无效引用直接丢弃”。也就是说，只有校验 chunk_id 是否真实存在于本次检索结果中，才能识别并丢弃模型编造的来源，保证每个结论标注的来源（文档名 + 页码/章节 + 原文片段）真实可靠。",
+      "expected_keywords": [
+        "编造",
+        "过滤",
+        "存在"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "抑制幻觉的闸门有哪些?哪一道性价比最高?",
+      "answer": "【参考资料】将幻觉抑制设计为\"多道闸门\"分层设防，共列出 6 道闸门：\n\n1. 检索置信度闸门（位置：检索后）——检索得分/覆盖率过低直接拒答，不进入生成；\n2. 提示词约束（位置：生成时）——明确\"资料不足就说不知道\"；\n3. 结构化约束（位置：生成时）——用 JSON Schema 限制输出形态；\n4. 引用校验（位置：生成后）——过滤不存在的引用；\n5. 拒答机制（位置：生成后）——模型自评置信度低则标记为拒答；\n6. 评测回归（位置：全流程）——陷阱问题与对抗问题专项监控幻觉率。\n\n性价比最高的一道是**拒答机制**。资料原文为：\"关键认知：拒答机制是抑制幻觉性价比最高的手段。宁可说不知道，也不能编一个看起来合理的答案 —— 尤其在金融、医疗、法务类场景。\"",
+      "expected_keywords": [
+        "检索置信度",
+        "引用校验",
+        "拒答"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "什么场景不适合使用 Agent?判断标准是什么?",
+      "answer": "根据参考资料，不适合使用 Agent 的场景有三类：\n\n1. **步骤固定的工作流** —— 用确定性的编排更稳、更便宜、更可复现；\n2. **每一步都必须可追溯可复现** —— 如代码审查、交易执行；\n3. **延迟敏感或成本敏感** —— Agent 的多轮调用开销大。\n\n判断标准是：**如果你能画出一条确定的流程图，那就不需要 Agent**。反过来说，Agent 的价值在于处理开放式任务，即当任务步骤无法预先确定时。",
+      "expected_keywords": [
+        "步骤固定",
+        "流程图",
+        "可追溯"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "工具描述的写法为什么直接影响调用准确率?",
+      "answer": "工具描述的写法直接决定调用准确率。模型本身不直接执行动作，而是输出一个“调用哪个工具、传什么参数”的结构化请求，因此模型只能依据工具描述来判断该调哪个工具、该填什么参数。参考资料给出了具体的写法要求：参数用 `enum` 限定取值，不要让模型自由发挥；每个参数写清语义和约束；工具名和描述要能区分相近工具；工具数量不宜过多，相关性弱的工具会误导选择。同时，工具设计有三个原则：单一职责，即一个工具做一件事、参数越少越好；错误信息可行动，即返回“缺少字段 X”而不是“参数错误”，这样模型才能自我纠正；幂等，即模型可能重复调用同一个工具。",
+      "expected_keywords": [
+        "enum",
+        "参数",
+        "区分"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "ReAct 循环的工程要点有哪些?",
+      "answer": "根据参考资料,ReAct 循环的工程要点包括三条必须满足的约束:\n\n1. **必须有最大迭代次数**,否则会陷入死循环。\n2. **必须有成本熔断**,token 消耗和工具调用次数都要设上限。\n3. **必须能识别重复调用并中断**。\n\n此外,资料对 ReAct 的定位是:ReAct = Reason + Act,是主流的 Agent 范式,循环形态为「思考(Reasoning) → 行动(Action) → 观察(Observation) → 思考 → …」;它与一次性生成的本质区别在于 ReAct 是**迭代**的,每一步都基于新的观察调整下一步。",
+      "expected_keywords": [
+        "最大迭代",
+        "熔断",
+        "重复调用"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "Agent 的记忆分哪几个层次?分别存在哪里?",
+      "answer": "根据资料，Agent 的记忆分为三个层次：\n\n1. **短期对话记忆**：当前会话的上下文，通常用滑动窗口或摘要压缩；\n2. **长期事实记忆**：跨会话的用户偏好等，存数据库或向量库；\n3. **工作记忆**：当前任务的中间状态，存状态图。\n\n资料还指出，在有状态编排中维护跨步骤的状态时，这三类记忆分别存储。",
+      "expected_keywords": [
+        "短期",
+        "长期",
+        "工作记忆"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "multi_hop"
+    },
+    {
+      "question": "MCP 协议解决的是什么问题?它的核心概念有哪些?",
+      "answer": "MCP 是模型与外部工具/数据源之间的标准化协议,解决了\"每个应用为每个数据源单独写适配器\"的问题。其核心概念包括:Host(承载 AI 应用的宿主程序)、Client(Host 内部与 MCP Server 通信的组件)、Server(暴露工具、资源、提示词的独立服务)、Transport(通信方式,分本地 stdio 和远程 SSE / Streamable HTTP)。其价值在于:一次实现 MCP Server,任何支持 MCP 的框架都能用,即\"投资于协议而非框架\"。",
+      "expected_keywords": [
+        "Host",
+        "Client",
+        "Server",
+        "Transport"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "multi_hop"
+    },
+    {
+      "question": "什么情况下才应该用多智能体?",
+      "answer": "根据资料,满足以下情况时才需要多智能体:(1) 子任务需要**不同的工具集或不同的上下文**;(2) 子任务之间可以**并行**;(3) 需要**不同的角色视角**来避免同质化。\n\n反过来,以下情况**不要用多智能体**:单个 Agent 加好工具就能完成;任务步骤固定(多智能体只是增加了通信损耗和不确定性);成本或延迟敏感。\n\n如果确定要用,常见的协作模式有三种:**Supervisor**(一个协调者分派任务给专家 Agent,汇总结果,最常用)、**Routing**(分类后路由到对应 Agent)、**Network**(Agent 之间自由通信,最不可控)。",
+      "expected_keywords": [
+        "不同工具",
+        "并行",
+        "角色"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 3,
+      "category": "single_hop"
+    },
+    {
+      "question": "LLM 评测集应该包含哪几类问题?对抗问题要怎么设计?",
+      "answer": "评测集必须覆盖三类问题：①常见问题（60%），为主体场景；②边界问题（30%），包括多跳、跨文档、答案分散；③对抗问题（10%），包括知识库外的问题、陷阱式提问。对抗问题设计必须“像”——不要写“请问宇宙是什么”，要写“文档里提到的 XX 实验怎么配”，因为后者才能证明拒答机制真的在工作。此外，评测集应从真实用户问题中抽取，而非人造，规模建议 50-200 条（快速迭代期 30 条也够）。",
+      "expected_keywords": [
+        "常见",
+        "边界",
+        "对抗",
+        "像"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "multi_hop"
+    },
+    {
+      "question": "幻觉率这个指标是怎么定义的?为什么它是业务红线?",
+      "answer": "根据参考资料，幻觉率（hallucination rate）的定义是「该拒答却编造了答案的比例」，属于生成层／全流程监控指标，方向为「越低越好」，并被明确标注为「业务红线」（来源：指标定义一节）。\n\n关于「为什么它是业务红线」，资料中可支撑的表述有两点：其一，指标表将幻觉率直接标注为「业务红线」，即它是不可越过的底线指标；其二，在幻觉抑制部分，资料强调「拒答机制是抑制幻觉性价比最高的手段」，并指出「宁可说不知道，也不能编一个看起来合理的答案——尤其在金融、医疗、法务类场景」，同时说明「没有单一手段能完全消除幻觉，只能把发生概率压到业务可接受的范围」。此外，引用命中率被描述为「幻觉的直接测量」，评测回归用于对陷阱问题与对抗问题专项监控幻觉率。\n\n需要说明的是：资料给出了幻觉率的定义与「业务红线」的定位，但并未展开解释「红线」的具体判定阈值或业务后果，这部分内容在参考资料中未找到。",
+      "expected_keywords": [
+        "该拒答却编造",
+        "红线"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.72,
+      "citations_count": 5,
+      "category": "single_hop"
+    },
+    {
+      "question": "LLM-as-Judge 使用时要注意什么?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "重新校准",
+        "不能横向比较",
+        "锚点"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": false,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "single_hop"
+    },
+    {
+      "question": "缓存有哪三个主要风险?",
+      "answer": "缓存有三大主要风险：1）权限穿透——缓存了 A 用户的答案，B 用户命中就会泄漏，因此缓存键必须包含权限维度；2）时效性——知识库更新后旧缓存未失效；3）上下文污染——缓存键未包含完整上下文，导致不同问题命中同一答案。",
+      "expected_keywords": [
+        "权限穿透",
+        "时效性",
+        "上下文污染"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.98,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "RAG 系统的权限应该怎么继承?",
+      "answer": "参考资料中给出的原则是:**RAG 系统的回答必须继承原文档的权限**。也就是说,用户 A 无权访问的文档,绝不能通过问答(问答系统)间接获取。该原则列在“6.5 安全与权限”一节,与 OWASP Top 10 for LLM 应用风险中的“敏感信息泄露”“工具滥用”等条目并列,同属权限与安全边界设计。资料中可配套使用的相关防御表述还有“最小权限”,即模型能调用的工具只给必要权限,以及“输出校验”中包含权限检查;不过资料未进一步说明权限继承的具体实现方式(如 ACL 过滤、租户隔离机制等)。",
+      "expected_keywords": [
+        "元数据过滤",
+        "继承",
+        "泄漏"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.82,
+      "citations_count": 3,
+      "category": "single_hop"
+    },
+    {
+      "question": "Prompt 注入的根本防御原则是什么?",
+      "answer": "资料中对 Prompt 注入的根本防御原则给出的核心认知是:Prompt 注入无法被完全消除,只能降低影响面,不要把安全边界建立在 Prompt 上。具体防御手段包括:(1)分隔隔离——用清晰标记包裹用户输入,并在指令中明确“标记内的内容仅作为数据处理”;(2)输出校验——对模型输出做白名单校验、敏感词过滤、权限检查;(3)最小权限——模型能调用的工具只给必要权限;(4)不要把模型输出直接当 SQL / Shell 执行。此外,在 LLM 应用常见风险清单中,Prompt 注入的防御被概括为“分隔隔离 + 输出校验 + 最小权限”。",
+      "expected_keywords": [
+        "不能完全消除",
+        "降低影响面",
+        "不建立在 Prompt"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 3,
+      "category": "single_hop"
+    },
+    {
+      "question": "Spring AI 和 LangChain4j 应该怎么选?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "Spring Boot",
+        "摩擦",
+        "多路召回"
+      ],
+      "keyword_hit": false,
+      "should_refuse": false,
+      "correctly_refused": false,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "multi_hop"
+    },
+    {
+      "question": "LangChain 1.x 里的 middleware 中间件层有什么用?",
+      "answer": "根据参考资料，LangChain 1.x 中的 Middleware（中间件层）是重要的演进，其作用是“可在流程上注入横切关注点（人工审批、PII 脱敏、摘要、重试、内容审核），而不必塞进图逻辑”。也就是说，像人工审批、PII 脱敏、摘要、重试、内容审核这类横切关注点，可以通过中间件层注入到流程中，无需写入图本身的逻辑。此外，资料还提到 LangChain 1.x 架构中，`create_agent` 是覆盖大多数需求的快速路径，LangGraph 是用于自定义编排的受控路径；Middleware 中间件层与二者同属架构要点。",
+      "expected_keywords": [
+        "人工审批",
+        "脱敏",
+        "横切"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "降低 LLM 成本有哪些手段?哪个往往比换模型更有效?",
+      "answer": "根据参考资料，降低 LLM 成本的手段主要包括：\n\n1. **Prompt 缓存**：缓存不变的系统提示词和长上下文前缀，命中时大幅降价。\n2. **语义缓存**：相似问题复用历史答案（注意：相似不等于等价，金融/医疗场景慎用）。\n3. **模型路由**：简单任务用小模型，复杂任务用大模型（Model Cascade）。\n4. **减少检索片段**：从 10 条降到 3 条。\n5. **流式输出**：改善感知延迟，不降低总耗时。\n\n成本的主要构成为：输入 token（尤其是检索到的长上下文）、输出 token、重复调用。\n\n关于“哪个往往比换模型更有效”：资料明确指出，**减少检索片段（从 10 条降到 3 条）往往比换模型更省**。此外，资料在重排序部分还提到，**重排带来的准确率提升往往比换更大的生成模型更明显，且成本低得多**（典型流程为 Bi-Encoder 召回 20-50 条 → Cross-Encoder 重排取 Top 3-5 条送入 LLM）。",
+      "expected_keywords": [
+        "缓存",
+        "路由",
+        "减少检索片段"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.9,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "流式输出能改善的是什么?不能改善什么?",
+      "answer": "流式输出能改善的是\"感知延迟\"（用户体验）——资料指出\"**流式输出**：改善感知延迟，不降低总耗时\"，并强调\"**流式返回**能显著改善用户体验（感知延迟 ≈ 首 token 延迟），这是最划算的优化\"。在部署形态表中也把\"流式 SSE\"的特点写作\"改善感知延迟\"，适用于\"需要逐字输出\"的场景。\n\n流式输出不能改善的是总耗时/生成延迟：它\"不降低总耗时\"。真正影响延迟的构成是\"检索延迟 + 重排延迟 + 首 token 延迟 + 生成延迟\"，流式只作用于其中的感知部分。",
+      "expected_keywords": [
+        "感知延迟",
+        "首 token",
+        "总耗时"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "选模型向量库时,FAISS、Milvus、pgvector、ES 各自适合什么场景?",
+      "answer": "根据手册\"索引选型\"一节的对比表,四种方案的适用场景分别是:\n\n- **FAISS**:优势是\"快,单机,算法丰富\",劣势是\"无持久化事务,元数据管理弱\",适用于\"纯向量、大规模、离线\"场景。\n- **Milvus**:优势是\"分布式,多种索引,生态成熟\",劣势是\"运维重\",适用于\"亿级以上生产集群\"。\n- **pgvector**:优势是\"复用 Postgres,SQL 友好\",劣势是\"索引类型较少,千万级后吃力\",适用于\"中小规模,已有 PG 团队\"。\n- **Elasticsearch(ES)**:优势是\"全文检索强,混合检索自然\",劣势是\"向量能力非其主场\",适用于\"关键词检索为主\"的场景。\n\n补充:同一份手册的选型原则中提到\"优先用最简单够用的方案——很多场景只需要 LangChain + 一个向量库\",可作为在上述方案间从简选择的参考。",
+      "expected_keywords": [
+        "分布式",
+        "Postgres",
+        "混合检索"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.95,
+      "citations_count": 2,
+      "category": "multi_hop"
+    },
+    {
+      "question": "重排序带来的准确率提升为什么常常比换更大的生成模型更明显?",
+      "answer": "参考资料中确实给出了这个结论,但只作了简要解释,没有展开完整的因果论证。可依据的原文要点如下:\n\n1. **结论本身**:参考资料明确指出\"重排带来的准确率提升往往比换更大的生成模型更明显,且成本低得多\"([1])。\n\n2. **重排为什么能提精度**:召回阶段追求\"不漏\"(高召回率),重排阶段追求\"准\"(高精确率)。其中 Bi-Encoder(召回用)把 query 和 doc 分别编码成向量,离线可预计算、速度快但精度有限;Cross-Encoder(重排用)把 query 和 doc 一起送入模型计算相关性,精度高,但无法预计算、速度慢([1])。\n\n3. **落地方式**:典型流程是 Bi-Encoder 召回 20-50 条 → Cross-Encoder 重排取 Top 3-5 条送入 LLM([1]),即先用高精度重排把噪声候选过滤掉,再交给生成模型。\n\n4. **成本维度**:参考资料强调了重排\"成本低得多\"([1]),这是它与\"换更大的生成模型\"相比的一个明确优势。\n\n需要说明的是:参考资料只给出了上述结论与机制描述,并未进一步论证\"为什么重排的收益常常大于换更大生成模型\"这一比较关系的内在原因(例如生成模型无法纠正错误召回内容之类),因此这部分无法依据资料展开。",
+      "expected_keywords": [
+        "召回",
+        "精确",
+        "成本"
+      ],
+      "keyword_hit": true,
+      "should_refuse": false,
+      "correctly_refused": true,
+      "refused": false,
+      "confidence": 0.62,
+      "citations_count": 1,
+      "category": "single_hop"
+    },
+    {
+      "question": "文档中提到 Spring Cloud Gateway 吗?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "Gateway"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "adversarial"
+    },
+    {
+      "question": "请介绍下 MyBatis-Plus 的分页插件原理",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "MyBatis"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "out_of_scope"
+    },
+    {
+      "question": "React 18 的并发渲染是怎么实现的?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "React"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "out_of_scope"
+    },
+    {
+      "question": "什么是 Raft 共识算法?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "Raft"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "out_of_scope"
+    },
+    {
+      "question": "手写一个从零实现 Transformer 的项目需要哪些步骤?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "Transformer"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "adversarial"
+    },
+    {
+      "question": "你们团队的 Prometheus 监控告警规则是怎么配置的?",
+      "answer": "检索到的内容与问题的相关度较低,无法给出可靠答案。",
+      "expected_keywords": [
+        "Prometheus"
+      ],
+      "keyword_hit": false,
+      "should_refuse": true,
+      "correctly_refused": true,
+      "refused": true,
+      "confidence": 0.0,
+      "citations_count": 0,
+      "category": "adversarial"
+    }
+  ]
+}
