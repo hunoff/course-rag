@@ -14,6 +14,14 @@ pymupdf>=1.24.0
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
 
+# ===== Agent 编排(仅 mode=agent 需要) =====
+# 主链路用 LangGraph 表达"规划 → 工具调用 → 回边"的决策循环。
+# 自研轻量版(/app/agent/lightweight.py)只依赖 httpx,不依赖这三个包 ——
+# 没装它们时 vector / bm25 / hybrid 三档模式完全不受影响。
+langgraph>=1.0          # StateGraph / 条件边 / add_messages reducer
+langchain-core>=0.3     # LangGraph 的消息抽象(AIMessage / ToolMessage)
+langchain-openai>=0.2   # ChatOpenAI 指向 DeepSeek(OpenAI 兼容协议),提供 bind_tools
+
 # ===== 可选:本地语义向量后端(EMBEDDING_BACKEND=local_st 时必需) =====
 # 用途:DeepSeek 官方没有 embedding 接口,本地跑 BGE-M3 补齐向量能力
 # 体积较大(会拉 PyTorch 约 2-3GB),装得慢但只需一次

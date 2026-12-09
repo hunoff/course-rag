@@ -221,3 +221,83 @@ def _fallback_answer(question: str, chunks: list[tuple[Chunk, float]], reason: s
         refuse_reason=f"llm_unavailable:{reason}",
         used_context=True,
     )
+
+
+# --------------------------------------------------------------------------
+# 通用对话接口 —— 供 Agent 编排层使用
+# --------------------------------------------------------------------------
+# 为什么另起一个函数,而不是把 generate_answer 改造一下?
+# generate_answer 是**为了生产答案**:它绑死 JSON Schema、绑死"只依据参考资料"
+# 的系统提示,还带降级回显。而 Agent 需要的是**为了决定下一步动作**:
+# 要能带 tools、要能返回 tool_calls、要能多轮追加消息。
+# 两者职责不同,混在一起会把现有三档模式的提示词和降级行为一起改坏。
+#
+# 这里仍然是 httpx 直调,不经过 LangChain —— 自研轻量版必须不依赖框架,
+# 否则 A/B 对照就不是"编排层之争"了。
+
+
+async def chat_completion(
+    messages: list[dict],
+    *,
+    tools: list[dict] | None = None,
+    tool_choice: str | None = None,
+    response_format: dict | None = None,
+    temperature: float = 0.0,
+    timeout: float = 60.0,
+) -> dict:
+    """调用 OpenAI 兼容的 /chat/completions,返回 assistant message。
+
+    返回结构统一为 ``{"content": str | None, "tool_calls": list | None}`` ——
+    抹平"有时返回 tool_calls 有时返回 content"的差异,调用方不用到处判空。
+
+    与 generate_answer 的区别:**这里失败会抛异常**。
+    Agent 循环需要知道"模型这一步没回话"才能决定重试还是收尾,
+    静默降级成空答案会让轨迹看起来像"模型主动放弃了"。
+    """
+    settings = get_settings()
+    if not settings.has_real_llm:
+        raise RuntimeError("未配置 LLM_API_KEY,Agent 模式需要真实模型")
+
+    payload: dict = {
+        "model": settings.llm_model,
+        "messages": messages,
+        "temperature": temperature,
+    }
+    if tools:
+        payload["tools"] = tools
+        payload["tool_choice"] = tool_choice or "auto"
+    if response_format:
+        payload["response_format"] = response_format
+
+    url = settings.llm_base_url.rstrip("/") + "/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {settings.llm_api_key}",
+        "Content-Type": "application/json",
+    }
+
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        resp = await client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        message = resp.json()["choices"][0]["message"]
+
+    return {
+        "content": message.get("content"),
+        "tool_calls": message.get("tool_calls") or None,
+    }
+
+
+async def generate_with_tools(
+    messages: list[dict],
+    tools: list[dict],
+    *,
+    tool_choice: str = "auto",
+    timeout: float = 60.0,
+) -> dict:
+    """带工具的对话调用(自研轻量编排版用)。tool_calls 为 None 表示模型不再调工具。"""
+    return await chat_completion(
+        messages,
+        tools=tools,
+        tool_choice=tool_choice,
+        temperature=0.0,
+        timeout=timeout,
+    )

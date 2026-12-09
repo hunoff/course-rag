@@ -31,6 +31,42 @@ class Citation(BaseModel):
     snippet: str
 
 
+class AgentStep(BaseModel):
+    """Agent 的一步动作。
+
+    为什么要逐步骤记录?Agent 和"单轮检索"最大的区别是**过程不可预测**:
+    同一个问题,这次可能一次检索就够,下次可能拆成三轮。没有轨迹就没法解释
+    "为什么答错",也没法测"循环是不是跑满了上限还在空转"。
+    """
+
+    round: int = Field(description="第几轮工具调用,0 表示规划阶段")
+    action: str = Field(description="plan / presearch / tool_call / answer")
+    tool: str | None = None
+    arguments: dict = Field(default_factory=dict)
+    hits: int = Field(default=0, description="本次调用命中片段数")
+    elapsed_ms: float = Field(default=0.0)
+    note: str | None = None
+
+
+class AgentTrace(BaseModel):
+    """一次 Agent 调用的完整轨迹,用于排查和 A/B 对照。"""
+
+    impl: str = Field(description="langgraph / lightweight")
+    route: str = Field(default="direct", description="复杂度判定结果:direct / decompose")
+    plan_reason: str | None = None
+    sub_questions: list[str] = Field(default_factory=list)
+    rounds: int = Field(default=0, description="实际执行的工具轮数")
+    steps: list[AgentStep] = Field(default_factory=list)
+    llm_calls: int = 0
+    tool_calls: int = 0
+    total_ms: float = 0.0
+    hit_cap: bool = Field(default=False, description="是否因触达循环上限而中断")
+
+    @property
+    def tools_used(self) -> list[str]:
+        return [s.tool for s in self.steps if s.tool]
+
+
 class AnswerResult(BaseModel):
     """最终答案。
 
@@ -44,6 +80,8 @@ class AnswerResult(BaseModel):
     refused: bool = False
     refuse_reason: str | None = None
     used_context: bool = Field(default=False, description="是否真的基于检索内容作答")
+    # 只有 mode="agent" 才有轨迹。三档原有模式恒为 None,响应契约不变
+    agent_trace: AgentTrace | None = None
 
 
 class EvalCase(BaseModel):

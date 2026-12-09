@@ -21,8 +21,15 @@ app = FastAPI(
 
 class AskRequest(BaseModel):
     question: str = Field(..., description="要提问的问题")
-    mode: str = Field("hybrid", description="检索模式:vector / bm25 / hybrid")
+    mode: str = Field(
+        "hybrid",
+        description="检索模式:vector / bm25 / hybrid,或 agent(决策链路)",
+    )
     top_k: int | None = Field(None, description="返回片段数,默认取配置值")
+    agent_impl: str = Field(
+        "langgraph",
+        description="Agent 编排实现:langgraph(主链路)/ lightweight(对照版),仅 mode=agent 时生效",
+    )
 
 
 @app.get("/health")
@@ -48,9 +55,15 @@ async def ask(req: AskRequest) -> AnswerResult:
     """核心问答接口。"""
     if not req.question.strip():
         raise HTTPException(status_code=400, detail="问题不能为空")
-    if req.mode not in {"vector", "bm25", "hybrid"}:
-        raise HTTPException(status_code=400, detail="mode 必须是 vector / bm25 / hybrid")
-    return await answer_question(req.question, mode=req.mode, top_k=req.top_k)
+    if req.mode not in {"vector", "bm25", "hybrid", "agent"}:
+        raise HTTPException(
+            status_code=400, detail="mode 必须是 vector / bm25 / hybrid / agent"
+        )
+    if req.agent_impl not in {"langgraph", "lightweight"}:
+        raise HTTPException(status_code=400, detail="agent_impl 必须是 langgraph / lightweight")
+    return await answer_question(
+        req.question, mode=req.mode, top_k=req.top_k, agent_impl=req.agent_impl
+    )
 
 
 @app.post("/reindex")

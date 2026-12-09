@@ -113,9 +113,26 @@ def get_retriever() -> HybridRetriever:
     return _retriever
 
 
-async def answer_question(question: str, mode: str = "hybrid", top_k: int | None = None) -> AnswerResult:
-    """对一个问题给出带引用溯源的回答。"""
-    settings = get_settings()
+async def answer_question(
+    question: str,
+    mode: str = "hybrid",
+    top_k: int | None = None,
+    agent_impl: str = "langgraph",
+) -> AnswerResult:
+    """对一个问题给出带引用溯源的回答。
+
+    mode 新增 "agent":走 Agent 决策链路(先判定复杂度,再决定检索几次)。
+    vector / bm25 / hybrid 三档的代码路径一字未动 —— 这是硬约束:
+    简历上"拒答准确率 100%"是拿这三档测出来的,Agent 链路再怎么改都不能影响它。
+    """
+    # 非法 mode 必须立刻报错。之前这里不校验,传错 mode(比如把 agent_impl 填进 mode)
+    # 会让 retriever.search 两路都不命中 → 静默返回"拒答",看起来像闸门太严,
+    # 实际是调用方写错了。这类静默失败排查成本极高。
+    if mode not in {"vector", "bm25", "hybrid", "agent"}:
+        raise ValueError(f"未知检索模式:{mode},可选 vector / bm25 / hybrid / agent")
+
+    if mode == "agent":
+        return await _answer_with_agent(question, top_k=top_k, impl=agent_impl)
 
     if not await ensure_index_async():
         return AnswerResult(
@@ -127,6 +144,90 @@ async def answer_question(question: str, mode: str = "hybrid", top_k: int | None
 
     qvec = await embed_query(question)
     hits = _retriever.search(question, qvec, top_k=top_k, mode=mode)
+    return await _gate_and_generate(question, hits, qvec, mode)
+
+
+async def _answer_with_agent(
+    question: str,
+    top_k: int | None = None,
+    impl: str = "langgraph",
+) -> AnswerResult:
+    """Agent 决策链路。
+
+    分层边界:Agent 只负责"查什么"(可能查多轮),查完之后
+    **原封不动交给 _gate_and_generate** —— 三道闸门、引用校验、降级策略全部复用。
+    这样 Agent 出问题最多是"检索得不好",不会让拒答判定失真。
+    """
+    if not await ensure_index_async():
+        return AnswerResult(
+            answer="知识库为空。请先在 data/ 目录放入文档,然后运行 python -m scripts.build_index",
+            confidence=0.0,
+            refused=True,
+            refuse_reason="empty_index",
+        )
+
+    from .agent import run_agent
+
+    try:
+        outcome = await run_agent(question, impl=impl, mode="hybrid")
+    except Exception as exc:
+        # Agent 链路崩了不能把整个问答打崩 —— 退回单轮混合检索,
+        # 并用 refuse_reason 明说"降级了",不伪装成正常结果
+        qvec = await embed_query(question)
+        hits = _retriever.search(question, qvec, top_k=top_k, mode="hybrid")
+        result = await _gate_and_generate(question, hits, qvec, "hybrid")
+        result.refuse_reason = (
+            f"agent_fallback:{type(exc).__name__}"
+            if result.refused
+            else result.refuse_reason
+        )
+        return result
+
+    trace = outcome.trace
+    if not outcome.hits:
+        return AnswerResult(
+            answer="未在知识库中检索到相关内容,无法回答该问题。",
+            confidence=0.0,
+            refused=True,
+            refuse_reason="no_retrieval(agent)",
+            used_context=False,
+            agent_trace=trace,
+        )
+
+    # 闸门阈值按 hybrid 标定:工具默认走混合检索,和 hybrid 档是同一套召回行为
+    qvec = await embed_query(question)
+    result = await _gate_and_generate(
+        question,
+        outcome.hits,
+        qvec,
+        "hybrid",
+        # 多跳场景的闸门修正:候选片段是按**子问题**召回的,
+        # 用原问题去算关键词覆盖率会系统性偏低(实测某题 0.489 < 0.5 被误拒,
+        # 而同题走 hybrid 单轮是能答的)。覆盖率取"原问题与各子问题的最大值",
+        # 语义相关度仍只用原问题 —— 主题是否匹配不能被子问题替代。
+        coverage_queries=trace.sub_questions,
+    )
+    result.agent_trace = trace
+    return result
+
+
+async def _gate_and_generate(
+    question: str,
+    hits: list,
+    qvec: list[float],
+    mode: str,
+    coverage_queries: list[str] | None = None,
+) -> AnswerResult:
+    """三道闸门 + 生成。hybrid 与 agent 两条链路共用同一份实现。
+
+    抽成独立函数是为了让"Agent 复用同一套闸门"成为代码事实,
+    而不是一句口头承诺 —— 两条链路跑的是同一个函数,不存在实现漂移。
+
+    Args:
+        coverage_queries: 额外参与覆盖率计算的问句(Agent 模式传子问题)。
+            只影响 coverage 这个信号,relevance 恒用原问题。
+    """
+    settings = get_settings()
 
     # ---- 闸门一:检索置信度 ----
     if not hits:
@@ -138,8 +239,9 @@ async def answer_question(question: str, mode: str = "hybrid", top_k: int | None
             used_context=False,
         )
 
-    top_score = hits[0][1]
     coverage = _retriever.keyword_coverage(question, hits)
+    if coverage_queries:
+        coverage = max([coverage] + [_retriever.keyword_coverage(q, hits) for q in coverage_queries])
     # 查询向量直接传参,不用实例字段 —— 避免并发请求之间串味
     relevance = _retriever.relevance_score(question, hits, qvec)
 
