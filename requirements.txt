@@ -22,6 +22,12 @@ langgraph>=1.0          # StateGraph / 条件边 / add_messages reducer
 langchain-core>=0.3     # LangGraph 的消息抽象(AIMessage / ToolMessage)
 langchain-openai>=0.2   # ChatOpenAI 指向 DeepSeek(OpenAI 兼容协议),提供 bind_tools
 
+# ===== MCP Server(把检索能力暴露成标准协议) =====
+# 2.x 把 v1 的 FastMCP 改名成了 MCPServer(mcp.server.mcpserver)。
+# 网上多数教程还是 from mcp.server.fastmcp import FastMCP,那是 v1 写法,
+# 在 2.x 上会直接 ImportError —— 所以要锁 >=2.0,不要退到 1.x。
+mcp>=2.0
+
 # ===== 可选:本地语义向量后端(EMBEDDING_BACKEND=local_st 时必需) =====
 # 用途:DeepSeek 官方没有 embedding 接口,本地跑 BGE-M3 补齐向量能力
 # 体积较大(会拉 PyTorch 约 2-3GB),装得慢但只需一次

@@ -1,6 +1,6 @@
 # CourseRAG · Agentic RAG 知识库问答系统
 
-> 混合检索 + 三道防幻觉闸门 + **Agent 决策层**(LangGraph ReAct 循环)。
+> 混合检索 + 三道防幻觉闸门 + **Agent 决策层**(LangGraph ReAct 循环)+ **MCP 工具协议**。
 > 面向 2028 届 AI 应用开发实习岗位的面试作品。
 
 ---
@@ -50,6 +50,67 @@
 
 ---
 
+## 🧩 MCP Server
+
+检索能力不只给自家的 Agent 用,也按 **MCP(Model Context Protocol)** 标准暴露出去:
+
+```
+CourseRAG 内部                     独立 MCP Server 进程
+┌──────────────┐                 ┌───────────────────────────┐
+│ Agent 决策层  │──工具调用──────▶│ search_knowledge(q, top_k) │
+└──────────────┘                 │ list_sections()            │
+                                 │ get_chunk(chunk_id)        │
+任何 MCP 客户端  ──stdio/JSON-RPC─▶└───────────────────────────┘
+(Claude Desktop / Cursor)              │
+                                  复用同一份索引与检索实现
+```
+
+**这和"自己写了个函数叫它 MCP"的区别在于:能被第三方进程连上。**
+
+### 自检
+
+```bash
+python -m app.mcp_client                    # 列出工具
+python -m app.mcp_client -t list_sections   # 调一个工具
+python -m app.mcp_client -t search_knowledge -a "query=MCP 协议解决什么问题" -a top_k=1
+```
+
+### 接进 Claude Desktop / Cursor
+
+```json
+{
+  "mcpServers": {
+    "courserag": {
+      "command": "C:\\Users\\<你的用户名>\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": "C:\\rag-qa-system"
+    }
+  }
+}
+```
+
+> `cwd` 必须指向项目根目录,否则 `-m app.mcp_server` 找不到包。
+> `command` 填能跑这个项目的解释器(装了 `requirements.txt` 的那个)。
+
+### 两个真踩过的坑
+
+**1. stdio 模式下 stdout 是 JSON-RPC 通道,不能有任何 print。**
+本项目 `embeddings.py` / `pipeline.py` 里到处是 `print("[embeddings] 从本地目录加载 BGE-M3...")`。
+这些日志一旦进 stdout,客户端第一个 JSON 解析就失败,而报错信息完全指不到 print 上。
+解法:启动预加载索引时把 `sys.stdout` 临时接到 `sys.stderr`,加载完再恢复,
+日志统一走 stderr。`tests/test_mcp.py::test_preload_keeps_stdout_clean` 守着这条。
+
+**2. 索引必须在启动时预加载,不能懒加载。**
+BGE-M3 首次加载要几十秒,如果放在第一次 `search_knowledge` 里,
+多数 MCP 客户端会先超时(默认 30s),表现为"服务连上了但工具总是失败"。
+宁可启动阶段多等,也不要第一次调用超时。
+
+> MCP Python SDK 2.x 把 v1 的 `FastMCP` 改名成了 `MCPServer`
+> (`from mcp.server.mcpserver import MCPServer`)。网上多数教程还是
+> `from mcp.server.fastmcp import FastMCP`,那是 v1 写法,在 2.x 上直接 ImportError。
+
+---
+
 ## 🔀 编排层 A/B 对照
 
 同一套 40 条评测集、同一套工具、同一套闸门,只换编排层(`run.bat agent` 可复现):
@@ -96,7 +157,7 @@
 
 ## 🔍 这个项目最值得看的部分
 
-不是功能,是**调试过程**。开发中定位并修复了四个真实缺陷,全部是跑评测跑出来的:
+不是功能,是**调试过程**。开发中定位并修复了七个真实缺陷,全部是跑评测 / 跑测试跑出来的:
 
 | # | 缺陷 | 症状 | 修复 |
 |---|---|---|---|
@@ -104,6 +165,9 @@
 | 2 | RRF 下两路首位互相抬轿 | 单路精确命中被挤下去,混合不如纯 BM25 | 命中路数提为第一排序键(55.9%→67.6%) |
 | 3 | 关键词覆盖率做相关性判断失效 | 库外题覆盖率高达 0.469(词出现了但不是文档主题) | 换成语义相似度作为主信号 |
 | 4 | 双信号阈值全局统一 | hybrid 拒答率仅 50%,三档表现参差 | 按检索模式分别标定(幻觉率 50%→0%) |
+| 5 | Agent 的 `tools → agent` 写成无条件回边 | 每轮多跑一次模型调用才判断要不要停,收敛时白烧 1-2s | 改成条件边,在 tools 侧就判定出图 |
+| 6 | 多跳候选片段用原问题算覆盖率 | 库内多跳题被误拒(覆盖率 0.489 < 阈值 0.5),Agent 反而不如单轮基线 | 覆盖率取「原问题与各子问题的最大值」 |
+| 7 | `add_messages` 按 id 去重 | 同一消息对象重复入图被当成"更新"而非"追加",循环提前结束且**不报错** | 每次返回新 id 的消息副本 |
 
 ---
 
@@ -123,7 +187,8 @@
 | **按结构切分** | Markdown 按标题层级切,保留章节名;PDF 按页切,保留页码。不机械按字数切 |
 | **混合检索** | 向量召回(语义)+ BM25(精确词)→ RRF 融合 |
 | **Agent 决策层** | 先判定问题复杂度,再路由到「直接检索 / 子问题拆解 / 工具补充检索」;循环上限 3 轮,带收敛检测 |
-| **工具调用** | 三个工具:`search_knowledge` / `list_sections` / `get_chunk`,纯函数实现,两版编排共用 |
+| **MCP Server** | 检索能力封装成标准 MCP 协议(stdio),三个工具可被 Claude Desktop / Cursor 等第三方客户端直连 |
+| **工具调用** | 三个工具:`search_knowledge` / `list_sections` / `get_chunk`,纯函数实现,Agent 与 MCP 共用同一份 |
 | **三道防幻觉闸门** | 关键词覆盖率 + 语义相似度双信号 / 模型自评置信度 / 引用真实性校验 |
 | **结构化输出** | JSON Schema 约束模型输出,解析失败自动降级重试 |
 | **引用溯源** | 每条引用可追溯到 chunk_id / 源文件 / 页码,幻觉引用会被过滤 |
@@ -174,6 +239,7 @@ hook 内部用 `git rev-parse --show-toplevel` 定位仓库根,不硬编码绝�
 | API | FastAPI · Pydantic v2 · httpx(async) |
 | 检索 | **自研**混合检索 · BM25 · RRF 融合 · BGE-M3(sentence-transformers,1024 维) |
 | Agent 编排 | **LangGraph**(StateGraph / 条件边 / 消息 reducer)· ReAct 循环;另保留自研轻量循环做 A/B |
+| 工具协议 | **MCP**(Python SDK 2.x / stdio 传输)· 工具定义与 LLM function calling 共用一份 schema |
 | 生成 | OpenAI 兼容协议(DeepSeek / 通义 / Ollama 可换)· JSON Schema 结构化输出 |
 | 工程 | Git · GitHub Actions · pytest · k6 压测 |
 
@@ -256,6 +322,9 @@ python -m eval.calibrate_per_mode
 # 编排层 A/B 对照(LangGraph vs 自研轻量,需要 LLM Key)
 python -m eval.run_agent_ab --limit 5    # 先跑 5 条验证链路
 python -m eval.run_agent_ab              # 完整 40 条(约 9 分钟)
+
+# MCP Server 自检(走 stdio + JSON-RPC,和第三方客户端同一路径)
+python -m app.mcp_client
 ```
 
 输出三种检索方式的对比表:
@@ -346,11 +415,14 @@ data/*.md|pdf|txt
  app/retrieval.py   向量召回 + BM25 → RRF 融合 → Top-K
       │
       ▼
- ┌─────────────────── mode = agent ───────────────────┐
- │ app/agent/planner.py  复杂度判定 → direct / decompose │
- │ app/agent/graph.py     LangGraph:plan → agent ⇄ tools │
- │ app/tools.py           检索 / 列章节 / 取片段原文      │
- └──────────────────────────┬─────────────────────────┘
+ ┌─────────────────── mode = agent ────────────────────┐
+ │ app/agent/planner.py   复杂度判定 → direct / decompose │
+ │ app/agent/graph.py     LangGraph:plan → agent ⇄ tools  │
+ │ app/tools.py           检索 / 列章节 / 取片段原文       │
+ │        ▲                          │                    │
+ │        └── app/mcp_server.py  ◀───┘ 同一份工具实现      │
+ │            (stdio / JSON-RPC,供外部 MCP 客户端直连)     │
+ └──────────────────────────┬──────────────────────────┘
                             │ 只产出候选片段,不产出答案
       ▼
  app/pipeline.py    闸门一:关键词覆盖率 + 语义相似度 → 低于阈值直接拒答
@@ -420,7 +492,9 @@ rag-qa-system/
 │   ├── chunking.py     文档解析与结构化切分
 │   ├── embeddings.py   向量化(api / local_st / local 三后端)
 │   ├── retrieval.py    混合检索 + BM25 + RRF + 覆盖率计算
-│   ├── tools.py        Agent 工具(纯函数,无框架依赖,可被 MCP 复用)
+│   ├── tools.py        工具纯函数(Agent 与 MCP 共用同一份实现)
+│   ├── mcp_server.py   MCP Server(stdio,薄封装三个工具)
+│   ├── mcp_client.py   MCP 客户端(自检 / 演示,走标准 JSON-RPC)
 │   ├── llm.py          LLM 调用 / 结构化输出 / tool calling 对话
 │   ├── pipeline.py     主流程 + 三道闸门(三档模式与 agent 共用)
 │   ├── agent/
@@ -437,12 +511,13 @@ rag-qa-system/
 │   ├── run_agent_ab.py        **编排层 A/B 对照**(LangGraph vs 自研)
 │   ├── calibrate_thresholds.py 全局阈值标定
 │   └── calibrate_per_mode.py  分模式阈值标定
-├── tests/               单元测试(88 个)
+├── tests/               单元测试(98 个)
 │   ├── test_retrieval.py  检索层 + 并发安全回归
 │   ├── test_llm.py        JSON 解析容错 + 引用校验
 │   ├── test_chunking.py   切分逻辑
 │   ├── test_pipeline.py   索引重建 + 缓存隔离
-│   └── test_agent.py      工具参数校验 / 决策分支 / 循环上限 / 两版一致性
+│   ├── test_agent.py      工具参数校验 / 决策分支 / 循环上限 / 两版一致性
+│   └── test_mcp.py        工具定义与 schema / 调用分发 / stdio 协议卫生
 ├── scripts/
 │   ├── build_index.py     索引构建
 │   ├── setup_key.py       API Key 配置(带连通性校验)
@@ -456,7 +531,7 @@ rag-qa-system/
 ## 🧪 测试
 
 ```bash
-python -m pytest tests/ -v        # 88 个单元测试,约 5 秒
+python -m pytest tests/ -v        # 98 个单元测试,约 9 秒(不含 MCP 端到端)
 ```
 
 **测试重点不是"覆盖率",而是三类高价值场景:**
@@ -468,6 +543,7 @@ python -m pytest tests/ -v        # 88 个单元测试,约 5 秒
 | `test_chunking.py` | 按标题层级切分、片段 ID 唯一性、元数据完整性 |
 | `test_pipeline.py` | 索引强制重建、查询缓存跨后端隔离、分模式阈值差异 |
 | `test_agent.py` | 工具参数校验(top_k 越界/空 query/编造 chunk_id)、决策分支、循环上限与收敛、两版行为一致性 |
+| `test_mcp.py` | 工具定义与描述一致性、input schema 必填项、业务错误不改抛协议异常、stdout 不被日志污染 |
 
 **并发安全回归测试**值得单说:
 
@@ -497,8 +573,7 @@ async def request(vec):
 
 ## 待扩展
 
-- MCP Server:把 `app/tools.py` 的三个工具用 FastMCP 暴露成标准协议,
-  让第三方 MCP 客户端(Claude Desktop / Cursor)能直连
+- MCP Server 走 SSE / Streamable HTTP 传输,支持远程多客户端共享一个索引进程
 - 评测集分类扩样:检索层扩到 200 条(不消耗 LLM 额度),端到端按题型分类报指标
 - 模型选型对比:同一套评测跑 3 个模型,出效果 / 延迟 / 成本对照表
 - 增加多轮对话与查询改写(query rewriting)
