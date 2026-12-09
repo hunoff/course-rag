@@ -76,6 +76,10 @@ class Settings:
         self.top_k = _get_int("TOP_K", 5)
         self.fetch_k = _get_int("FETCH_K", 20)
         self.rrf_k = _get_int("RRF_K", 60)
+        # 向量计算后端:auto 有 numpy 就用矩阵乘法,没有就退回纯 Python 循环;
+        # python 强制走纯 Python(压测对照用,不是为了生产);
+        # 索引文件格式与序列化方式不受它影响 —— numpy 只参与计算,不进存储。
+        self.vector_backend = _get("VECTOR_BACKEND", "auto").lower()
 
         # ---- 置信度闸门 ----
         # RRF 得分阈值(只保序不保绝对值,单独用区分度低,主要作参考)

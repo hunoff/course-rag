@@ -1,0 +1,50 @@
+[
+  {
+    "chunks": 60,
+    "dim": 1024,
+    "python_ms": 3.611,
+    "numpy_ms": 0.0419,
+    "speedup": 86.2,
+    "share_of_1332ms_pct": 0.27
+  },
+  {
+    "chunks": 200,
+    "dim": 1024,
+    "python_ms": 11.601,
+    "numpy_ms": 0.0518,
+    "speedup": 224.0,
+    "share_of_1332ms_pct": 0.87
+  },
+  {
+    "chunks": 500,
+    "dim": 1024,
+    "python_ms": 28.339,
+    "numpy_ms": 0.3845,
+    "speedup": 73.7,
+    "share_of_1332ms_pct": 2.13
+  },
+  {
+    "chunks": 1000,
+    "dim": 1024,
+    "python_ms": 57.248,
+    "numpy_ms": 0.2884,
+    "speedup": 198.5,
+    "share_of_1332ms_pct": 4.3
+  },
+  {
+    "chunks": 2000,
+    "dim": 1024,
+    "python_ms": 115.262,
+    "numpy_ms": 0.4686,
+    "speedup": 246.0,
+    "share_of_1332ms_pct": 8.65
+  },
+  {
+    "chunks": 5000,
+    "dim": 1024,
+    "python_ms": 688.622,
+    "numpy_ms": 2.7106,
+    "speedup": 254.0,
+    "share_of_1332ms_pct": 51.7
+  }
+]

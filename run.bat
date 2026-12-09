@@ -12,6 +12,7 @@ REM    run calibrate          calibrate gate thresholds per mode
 REM    run agent              agent A/B eval (langgraph vs lightweight)
 REM    run mcp                MCP server self-check (list tools via stdio)
 REM    run models             model selection compare (flash / pro / no-thinking)
+REM    run bench              vector scan benchmark (python loop vs numpy)
 REM    run server             start FastAPI on port 8000
 REM    run test               run pytest
 REM ============================================================
@@ -45,11 +46,12 @@ if "%CMD%"=="calibrate" goto do_calibrate
 if "%CMD%"=="agent" goto do_agent
 if "%CMD%"=="mcp" goto do_mcp
 if "%CMD%"=="models" goto do_models
+if "%CMD%"=="bench" goto do_bench
 if "%CMD%"=="server" goto do_server
 if "%CMD%"=="test" goto do_test
 
 echo [ERROR] Unknown command: %CMD%
-echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / models / server / test
+echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / models / bench / server / test
 pause
 exit /b 1
 
@@ -89,6 +91,10 @@ goto end
 "%PY%" -m eval.run_model_compare
 goto end
 
+:do_bench
+"%PY%" -m eval.bench_vector
+goto end
+
 :do_server
 "%PY%" -m uvicorn app.main:app --reload --port 8000
 goto end
@@ -106,6 +112,10 @@ echo   run index        rebuild vector index
 echo   run eval         end-to-end eval, 3 modes compared
 echo   run retrieval    retrieval-layer eval, 3 modes compared
 echo   run calibrate    calibrate gate thresholds per mode
+echo   run agent        agent A/B eval (langgraph vs lightweight)
+echo   run mcp          MCP server self-check
+echo   run models       model selection compare
+echo   run bench        vector scan benchmark (python vs numpy)
 echo   run server       start FastAPI service
 echo   run test         run unit tests
 echo.

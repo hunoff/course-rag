@@ -203,3 +203,131 @@ class TestTokenize:
 
     def test_empty_string_returns_empty_list(self):
         assert tokenize("") == []
+
+
+# ---------- 向量化后端等价性 ----------
+
+class TestVectorBackend:
+    """numpy 矩阵乘法路径与纯 Python 循环路径必须**结果一致**。
+
+    这组测试的动机:引入向量化最危险的不是"快不快",而是
+    "同一份索引在装没装 numpy 的机器上给出不同的排名" ——
+    那样评测指标会随环境漂移,比慢 3 毫秒糟糕得多。
+    所以先钉住等价性,再谈性能。
+    """
+
+    @pytest.fixture(autouse=True)
+    def _fresh_settings(self):
+        """每个用例开头重读配置。
+
+        get_settings 是 lru_cache:上一个用例用 monkeypatch 把
+        VECTOR_BACKEND 设成 python 并 reload 过,缓存里就留着旧值,
+        下一个用例会莫名其妙继承它 —— 这类跨用例污染排查起来极费时间。
+        """
+        from app.config import reload_settings
+
+        reload_settings()
+        yield
+        reload_settings()
+
+    def _random_vectors(self, n: int, dim: int = 64, seed: int = 7):
+        rnd = random.Random(seed)
+        out = []
+        for _ in range(n):
+            v = [rnd.uniform(-1, 1) for _ in range(dim)]
+            norm = math.sqrt(sum(x * x for x in v)) or 1.0
+            out.append([x / norm for x in v])
+        return out
+
+    def _rank(self, monkeypatch, backend, chunks, vectors, query, k):
+        """在指定后端下取一次检索结果,返回 [(id, score)]。"""
+        from app.config import reload_settings
+
+        monkeypatch.setenv("VECTOR_BACKEND", backend)
+        reload_settings()
+        from app.retrieval import HybridRetriever
+
+        r = HybridRetriever()
+        r.build(chunks, vectors)
+        ids = [c.id for c in chunks]
+        qvec = self._query(len(vectors[0]))
+        order = r._vector_search(qvec, k)
+        rel = r.relevance_score("随便问问", [(c, 0.0) for c in chunks[:k]], qvec)
+        # 顺带返回后端实际生效值,供断言
+        return [(c.id, rank) for c, rank in order], rel, r.vector_backend
+
+    def _query(self, dim):
+        rnd = random.Random(99)
+        v = [rnd.uniform(-1, 1) for _ in range(dim)]
+        norm = math.sqrt(sum(x * x for x in v)) or 1.0
+        return [x / norm for x in v]
+
+    def test_rankings_identical_between_backends(self, make_chunk, monkeypatch):
+        """同一批随机向量,两种后端的 top-k 顺序与名次必须完全一致。"""
+        pytest.importorskip("numpy")
+        chunks = [make_chunk(i, text=f"片段 {i}") for i in range(40)]
+        vectors = self._random_vectors(40)
+
+        np_order, _, np_backend = self._rank(monkeypatch, "auto", chunks, vectors, None, 10)
+        py_order, _, py_backend = self._rank(monkeypatch, "python", chunks, vectors, None, 10)
+
+        assert np_backend == "numpy", "装了 numpy 却没走矩阵乘法路径"
+        assert py_backend == "python", "VECTOR_BACKEND=python 没有生效"
+        assert np_order == py_order
+
+    def test_relevance_score_close_between_backends(self, make_chunk, monkeypatch):
+        """语义相关度允许 float32 精度差,但不允许"量级不同"。"""
+        pytest.importorskip("numpy")
+        chunks = [make_chunk(i, text=f"片段 {i}") for i in range(20)]
+        vectors = self._random_vectors(20)
+
+        _, np_rel, _ = self._rank(monkeypatch, "auto", chunks, vectors, None, 5)
+        _, py_rel, _ = self._rank(monkeypatch, "python", chunks, vectors, None, 5)
+
+        assert abs(np_rel - py_rel) < 1e-5, f"相关度漂移过大:{np_rel} vs {py_rel}"
+
+    def test_fallback_when_numpy_missing(self, make_chunk, monkeypatch):
+        """没有 numpy 时必须照常工作,而不是启动就崩。
+
+        numpy 是可选依赖 —— 项目刻意不让"装不上 numpy 就跑不起来"。
+        """
+        import app.retrieval as retrieval_mod
+
+        monkeypatch.setattr(retrieval_mod, "_np", None)
+        r = retrieval_mod.HybridRetriever()
+        chunks = [make_chunk(i) for i in range(5)]
+        r.build(chunks, self._random_vectors(5, dim=8))
+        assert r.vector_backend == "python"
+        hits = r._vector_search(self._query(8), 3)
+        assert len(hits) == 3
+
+    def test_matrix_prebuilt_at_build_time(self, make_chunk):
+        """矩阵必须在建索引时预乘好,查询期不再转换。
+
+        否则 np.asarray 的开销会算进每次查询的延迟,优化等于白做。
+        """
+        pytest.importorskip("numpy")
+        r = make_retriever_local()
+        chunks = [make_chunk(i) for i in range(6)]
+        r.build(chunks, self._random_vectors(6, dim=8))
+        assert r._matrix is not None
+        assert r._matrix.shape == (6, 8)
+        # 再查一次不应重建矩阵(对象身份不变)
+        before = id(r._matrix)
+        r._vector_search(self._query(8), 3)
+        assert id(r._matrix) == before
+
+    def test_uneven_vector_lengths_degrade_not_crash(self, make_chunk):
+        """向量长度不齐时退回纯 Python,而不是抛异常把检索打挂。"""
+        r = make_retriever_local()
+        chunks = [make_chunk(i) for i in range(3)]
+        # 故意构造长度不齐的向量(真实场景:索引文件被手工改坏)
+        r.build(chunks, [[1.0, 0.0], [0.0, 1.0, 0.0], [1.0, 1.0]])
+        assert r.vector_backend == "python"
+        r._vector_search([1.0, 0.0], 2)
+
+
+def make_retriever_local():
+    from app.retrieval import HybridRetriever
+
+    return HybridRetriever()
