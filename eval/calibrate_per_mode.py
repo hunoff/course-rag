@@ -37,11 +37,10 @@ async def collect(cases: list[dict], mode: str) -> list[dict]:
         q = case["question"]
         v = await embed_query(q)
         hits = retriever.search(q, v, top_k=5, mode=mode)
-        retriever.set_query_vector(v)
         rows.append(
             {
                 "coverage": retriever.keyword_coverage(q, hits),
-                "relevance": retriever.relevance_score(q, hits),
+                "relevance": retriever.relevance_score(q, hits, v),
                 "answerable": not case.get("should_refuse", False),
             }
         )

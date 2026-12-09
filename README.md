@@ -291,32 +291,75 @@ rag-qa-system/
 │   ├── config.py       配置(环境变量集中管理)
 │   ├── schemas.py      Pydantic 模型(结构化输出契约)
 │   ├── chunking.py     文档解析与结构化切分
-│   ├── embeddings.py   向量化(api / local 双后端)
+│   ├── embeddings.py   向量化(api / local_st / local 三后端)
 │   ├── retrieval.py    混合检索 + BM25 + RRF + 覆盖率计算
 │   ├── llm.py          LLM 调用与结构化输出解析
 │   ├── pipeline.py     主流程 + 三道闸门
 │   └── main.py         FastAPI 入口
 ├── eval/
-│   ├── dataset.example.json   评测集样例(含陷阱题/对抗题)
-│   └── run_eval.py            评测脚本(支持三模式对比)
+│   ├── dataset.json           40 条评测集(32 库内 + 8 对抗)
+│   ├── run_eval.py            端到端评测(真实 LLM 参与)
+│   ├── run_retrieval_eval.py  检索层评测(不依赖 LLM)
+│   ├── calibrate_thresholds.py 全局阈值标定
+│   └── calibrate_per_mode.py  分模式阈值标定
+├── tests/               单元测试(58 个)
+│   ├── test_retrieval.py  检索层 + 并发安全回归
+│   ├── test_llm.py        JSON 解析容错 + 引用校验
+│   ├── test_chunking.py   切分逻辑
+│   └── test_pipeline.py   索引重建 + 缓存隔离
 ├── scripts/
-│   └── build_index.py         索引构建
+│   ├── build_index.py     索引构建
+│   ├── setup_key.py       API Key 配置(带连通性校验)
+│   ├── guard_secrets.py   密钥扫描(提交期拦截)
+│   └── install_hooks.py   启用版本化 git hooks
 ├── data/
-│   └── sample_course.md       示例文档
+│   └── ai_app_dev_handbook.md  自整理知识库
 └── .env.example
 ```
 
+## 🧪 测试
+
+```bash
+python -m pytest tests/ -v        # 58 个单元测试,约 4 秒
+```
+
+**测试重点不是"覆盖率",而是三类高价值场景:**
+
+| 测试文件 | 覆盖内容 |
+|---|---|
+| `test_retrieval.py` | RRF 融合公式的数学正确性、重排规则、拒答闸门双信号、中英混合分词 |
+| `test_llm.py` | JSON 解析容错(模型常包 markdown 代码块)、幻觉引用过滤、降级模式不伪装答案 |
+| `test_chunking.py` | 按标题层级切分、片段 ID 唯一性、元数据完整性 |
+| `test_pipeline.py` | 索引强制重建、查询缓存跨后端隔离、分模式阈值差异 |
+
+**并发安全回归测试**值得单说:
+
+```python
+async def request(vec):
+    hits = r.search("q", vec, mode="hybrid")
+    await asyncio.sleep(random.uniform(0, 0.01))   # 制造交错
+    return r.relevance_score("q", hits, vec)
+```
+
+它模拟多个请求同时打进 `/ask` 端点。**修复前这个测试 50 轮里 50 轮复现"串味"** ——
+请求 A 的语义闸门用上了请求 B 的查询向量,导致拒答判定错误。
+单线程跑评测永远测不出来,只有并发场景才暴露。
+
 ## 已知局限(主动说出来的部分)
 
-- 评测集目前 12 条,样本量偏小,指标置信区间较宽
-- 本地哈希向量只捕捉字面重叠,无语义能力,真实效果需换 api 后端重测
-- 关键词覆盖率阈值 0.22 是手工调的,没有做自动化阈值搜索
-- 目前只支持单轮问答,没有多轮对话上下文
+- **检索层是 O(n) 全量扫描**:1024 维余弦相似度逐个算,当前 60 个片段约 11ms 够用;
+  若扩到万级需要 FAISS 或矩阵化(numpy 已在依赖里,目前只用于少量计算)
+- 评测集 40 条,样本量仍偏小,指标置信区间较宽
+- 关键词覆盖率与语义相关度的阈值是网格搜索标定的,只在本知识库上验证过,
+  换文档集需要重新标定
+- 目前只支持单轮问答,没有多轮对话上下文与查询改写(query rewriting)
 - PDF 解析未处理扫描件(需 OCR),复杂表格解析效果一般
+- `local` 哈希向量后端只捕捉字面重叠,无语义能力,仅用于开发期跑通链路
 
 ## 待扩展
 
 - 接入 LangChain / LangGraph 重写一版,做"手写 vs 框架"的对比
 - 增加多轮对话与查询改写(query rewriting)
+- 检索层向量化(FAISS / numpy 矩阵乘法),支撑更大规模知识库
 - 引入 Reranker 模型做精排
 - 评测集扩到 50+ 条,做阈值敏感性分析

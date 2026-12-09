@@ -34,6 +34,32 @@ _st_lock = asyncio.Lock()
 # 查询向量缓存:评测时同一个问题会被三种检索模式各问一次,缓存能省重复计算
 _query_cache: dict[str, list[float]] = {}
 _QUERY_CACHE_SIZE = 256
+# 上一次缓存建立时使用的后端与模型,用于检测配置变更并清空缓存
+_cache_signature: tuple[str, str] = ("", "")
+
+
+def _current_signature() -> tuple[str, str]:
+    """当前向量后端 + 模型的标识。
+
+    为什么要这个:查询向量缓存的 key 如果只有文本,那么换了 embedding 后端或模型后,
+    同一个问题仍会命中旧后端算出的向量 —— 而此时索引已按新后端重建,
+    两边维度都可能不一致,检索结果直接错乱,且极难排查。
+    把后端和模型纳入签名,配置一变就清空缓存。
+    """
+    settings = get_settings()
+    return (settings.embedding_backend, settings.embedding_model)
+
+
+def clear_query_cache() -> None:
+    """清空查询向量缓存。
+
+    场景:
+    - embedding 后端或模型变更
+    - 强制重建索引后(索引向量已变,旧查询向量不再匹配)
+    """
+    global _cache_signature
+    _query_cache.clear()
+    _cache_signature = _current_signature()
 
 
 async def embed_texts(texts: list[str]) -> list[list[float]]:
@@ -56,7 +82,19 @@ async def embed_query(text: str) -> list[float]:
     带一层 LRU 缓存:评测时会重复问相同的问题(三种检索模式各跑一遍),
     缓存能省掉重复的 embedding 计算 —— 对本地 BGE-M3 后端尤其明显,
     因为本地推理是 CPU 密集的。
+
+    ⚠️ 缓存 key 必须包含后端与模型标识。若只用文本作 key,切换
+    EMBEDDING_BACKEND / EMBEDDING_MODEL 后,同一个问题会命中旧后端的向量,
+    而索引已按新后端重建 —— 维度不一致时检索直接错乱。
     """
+    global _cache_signature
+
+    signature = _current_signature()
+    if signature != _cache_signature:
+        # 后端或模型变了,旧向量全部作废
+        _query_cache.clear()
+        _cache_signature = signature
+
     key = text.strip()
     if key in _query_cache:
         return _query_cache[key]

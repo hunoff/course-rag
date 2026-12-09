@@ -30,8 +30,9 @@ class HybridRetriever:
         self.chunks: list[Chunk] = []
         self.vectors: list[list[float]] = []
         self._bm25: BM25 | None = None
-        # 本次查询的向量,供 relevance_score 使用
-        self._last_query_vector: list[float] = []
+        # chunk.id → 在 self.vectors 中的下标。
+        # build() 时建一次,避免每次查询重建(原实现每次调用 relevance_score 都重建一遍)
+        self._id_to_index: dict[str, int] = {}
 
     # ---------- 索引构建 ----------
 
@@ -39,6 +40,7 @@ class HybridRetriever:
         self.chunks = chunks
         self.vectors = vectors
         self._bm25 = BM25([tokenize(c.text) for c in chunks])
+        self._id_to_index = {c.id: i for i, c in enumerate(chunks)}
 
     def save(self, index_dir: Path) -> None:
         index_dir.mkdir(parents=True, exist_ok=True)
@@ -59,6 +61,7 @@ class HybridRetriever:
         self.chunks = [Chunk(**c) for c in json.loads(chunk_file.read_text(encoding="utf-8"))]
         self.vectors = json.loads(vec_file.read_text(encoding="utf-8"))
         self._bm25 = BM25([tokenize(c.text) for c in self.chunks])
+        self._id_to_index = {c.id: i for i, c in enumerate(self.chunks)}
         return True
 
     # ---------- 检索 ----------
@@ -78,24 +81,19 @@ class HybridRetriever:
         fetch_k = max(settings.fetch_k, top_k)
         candidates: dict[str, float] = {}
         hit_count: dict[str, int] = {}
-        sources: dict[str, str] = {}
 
         if mode in ("vector", "hybrid"):
             for chunk, score in self._vector_search(query_vector, fetch_k):
                 candidates[chunk.id] = candidates.get(chunk.id, 0.0) + 1.0 / (settings.rrf_k + score)
                 hit_count[chunk.id] = hit_count.get(chunk.id, 0) + 1
-                sources[chunk.id] = "vector"
 
         if mode in ("bm25", "hybrid"):
             for chunk, rank in self._bm25_search(query, fetch_k):
                 candidates[chunk.id] = candidates.get(chunk.id, 0.0) + 1.0 / (settings.rrf_k + rank)
                 hit_count[chunk.id] = hit_count.get(chunk.id, 0) + 1
-                sources.setdefault(chunk.id, "bm25")
 
         if not candidates:
             return []
-
-        ranked = sorted(candidates.items(), key=lambda kv: kv[1], reverse=True)[:top_k]
 
         # ---- 融合后重排:命中路数优先,再按融合得分 ----
         # 修复一个实测发现的 RRF 经典缺陷:
@@ -153,7 +151,12 @@ class HybridRetriever:
             return round(0.7 * bigram_hit + 0.3 * single_hit, 4)
         return round(sum(1 for t in terms if t in pool) / len(terms), 4)
 
-    def relevance_score(self, query: str, chunks: list[tuple[Chunk, float]]) -> float:
+    def relevance_score(
+        self,
+        query: str,
+        chunks: list[tuple[Chunk, float]],
+        query_vector: list[float],
+    ) -> float:
         """语义相关性得分:查询向量与候选片段向量的最大余弦相似度。
 
         为什么用这个信号?
@@ -168,24 +171,22 @@ class HybridRetriever:
 
         这正是向量检索相对 BM25 的核心优势 —— 它捕捉的是语义相似而非词面重合。
         所以把语义相似度单独作为闸门信号,而不是混在 RRF 融合里被稀释掉。
+
+        ⚠️ 查询向量必须由调用方传入,不能存在实例字段里。
+        本接口是 async 的(/ask 端点),多个请求会并发执行 pipeline;
+        若把查询向量挂在 self 上,请求 A 的闸门可能用到请求 B 的向量,
+        导致拒答判定串味 —— 实测并发 50 轮 50/50 复现。
+        传参还顺带让本方法成为纯函数,便于测试。
         """
-        if not chunks:
-            return 0.0
-        qvec = self._last_query_vector
-        if not qvec:
+        if not chunks or not query_vector:
             return 0.0
 
-        id_to_index = {c.id: i for i, c in enumerate(self.chunks)}
         sims = [
-            cosine_similarity(qvec, self.vectors[id_to_index[c.id]])
+            cosine_similarity(query_vector, self.vectors[self._id_to_index[c.id]])
             for c, _ in chunks
-            if c.id in id_to_index
+            if c.id in self._id_to_index
         ]
         return round(max(sims), 4) if sims else 0.0
-
-    def set_query_vector(self, vec: list[float]) -> None:
-        """记录本次查询的向量,供 relevance_score 使用。"""
-        self._last_query_vector = vec
 
 
     def _vector_search(self, query_vector: list[float], k: int) -> list[tuple[Chunk, int]]:

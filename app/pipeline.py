@@ -11,8 +11,8 @@
 """
 from __future__ import annotations
 
-from .config import get_settings
-from .embeddings import embed_query
+from .config import DATA_DIR, INDEX_DIR, get_settings
+from .embeddings import clear_query_cache, embed_query, embed_texts
 from .llm import generate_answer
 from .retrieval import HybridRetriever
 from .schemas import AnswerResult
@@ -21,16 +21,19 @@ _retriever = HybridRetriever()
 _indexed = False
 
 
-async def ensure_index_async(data_dir=None) -> bool:
-    """ensure_index 的异步版本。异步上下文里必须用这个。"""
-    import asyncio
+async def ensure_index_async(data_dir=None, force: bool = False) -> bool:
+    """ensure_index 的异步版本。异步上下文里必须用这个。
 
-    from .config import DATA_DIR, INDEX_DIR
+    Args:
+        data_dir: 文档目录,默认用配置里的 DATA_DIR
+        force: 强制重建索引,忽略已加载状态。
+            /reindex 端点必须传 True —— 否则 _indexed 短路会让端点形同虚设
+            (实测:新增文档后调 /reindex,新文档不会进索引)。
+    """
     from .chunking import load_directory
-    from .embeddings import embed_texts
 
     global _indexed
-    if _indexed:
+    if _indexed and not force:
         return True
 
     data_dir = data_dir or DATA_DIR
@@ -41,7 +44,7 @@ async def ensure_index_async(data_dir=None) -> bool:
         "model": get_settings().embedding_model,
     }
 
-    if meta_file.exists():
+    if meta_file.exists() and not force:
         import json
 
         try:
@@ -59,12 +62,26 @@ async def ensure_index_async(data_dir=None) -> bool:
                     f.unlink()
         else:
             if _retriever.load(INDEX_DIR):
+                # 加载的是磁盘上的既有索引,缓存也要对齐到当前后端/模型
+                clear_query_cache()
                 _indexed = True
                 return True
 
+    if force:
+        print("[pipeline] 强制重建索引")
+        # force 时必须先清空内存态,否则 load() 失败时会残留旧的 chunks
+        _retriever.chunks = []
+        _retriever.vectors = []
+        _retriever._bm25 = None
+
     chunks = load_directory(data_dir)
     if not chunks:
+        _indexed = False
         return False
+
+    # 索引即将重建 —— 查询向量缓存必须一起清掉。
+    # 否则索引已经是新向量,查询却命中旧后端/旧模型的缓存向量,两边对不上。
+    clear_query_cache()
 
     vectors = await embed_texts([c.text for c in chunks])
     _retriever.build(chunks, vectors)
@@ -81,7 +98,7 @@ async def ensure_index_async(data_dir=None) -> bool:
     return True
 
 
-def ensure_index(data_dir=None) -> bool:
+def ensure_index(data_dir=None, force: bool = False) -> bool:
     """同步版本,供脚本(build_index 等)使用。
 
     注意:这个函数内部用 asyncio.run(),所以不能在 async 上下文里调用,
@@ -89,7 +106,7 @@ def ensure_index(data_dir=None) -> bool:
     """
     import asyncio
 
-    return asyncio.run(ensure_index_async(data_dir))
+    return asyncio.run(ensure_index_async(data_dir, force=force))
 
 
 def get_retriever() -> HybridRetriever:
@@ -110,8 +127,6 @@ async def answer_question(question: str, mode: str = "hybrid", top_k: int | None
 
     qvec = await embed_query(question)
     hits = _retriever.search(question, qvec, top_k=top_k, mode=mode)
-    # 把查询向量交给 retriever,供语义相关性闸门使用
-    _retriever.set_query_vector(qvec)
 
     # ---- 闸门一:检索置信度 ----
     if not hits:
@@ -125,7 +140,8 @@ async def answer_question(question: str, mode: str = "hybrid", top_k: int | None
 
     top_score = hits[0][1]
     coverage = _retriever.keyword_coverage(question, hits)
-    relevance = _retriever.relevance_score(question, hits)
+    # 查询向量直接传参,不用实例字段 —— 避免并发请求之间串味
+    relevance = _retriever.relevance_score(question, hits, qvec)
 
     # ---- 闸门一:双信号判定 ----
     # 两个正交信号,任一认为"不相关"就拒答:

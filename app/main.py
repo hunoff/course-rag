@@ -55,8 +55,12 @@ async def ask(req: AskRequest) -> AnswerResult:
 
 @app.post("/reindex")
 async def reindex() -> dict:
-    """重建索引。文档更新后调用。"""
-    await ensure_index_async()
+    """重建索引。文档更新后调用。
+
+    必须传 force=True —— 否则 ensure_index_async 会因 _indexed 短路直接返回,
+    新增的文档不会进索引(这是个实测确认过的失效端点)。
+    """
+    await ensure_index_async(force=True)
     return {"status": "rebuilt", "chunks": len(get_retriever().chunks)}
 
 

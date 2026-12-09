@@ -50,9 +50,8 @@ async def eval_mode(mode: str, cases: list[dict], top_k: int = 5) -> dict:
 
         qvec = await embed_query(question)
         hits = retriever.search(question, qvec, top_k=top_k, mode=mode)
-        retriever.set_query_vector(qvec)
         coverage = retriever.keyword_coverage(question, hits)
-        relevance = retriever.relevance_score(question, hits)
+        relevance = retriever.relevance_score(question, hits, qvec)
         hit_ids = [c.id for c, _ in hits]
 
         if should_refuse:

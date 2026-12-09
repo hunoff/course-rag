@@ -44,9 +44,8 @@ async def collect_signals(cases: list[dict], mode: str = "hybrid") -> list[dict]
         question = case["question"]
         qvec = await embed_query(question)
         hits = retriever.search(question, qvec, top_k=5, mode=mode)
-        retriever.set_query_vector(qvec)
         coverage = retriever.keyword_coverage(question, hits)
-        relevance = retriever.relevance_score(question, hits)
+        relevance = retriever.relevance_score(question, hits, qvec)
         rows.append(
             {
                 "coverage": coverage,
