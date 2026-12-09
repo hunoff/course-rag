@@ -401,7 +401,7 @@ hook 内部用 `git rev-parse --show-toplevel` 定位仓库根,不硬编码绝�
 | 工具协议 | **MCP**(Python SDK 2.x / stdio 传输)· 工具定义与 LLM function calling 共用一份 schema |
 | 模型层 | DeepSeek V4(flash / pro 可切)· 思考模式可关 · 实测对比后选 flash 非思考 |
 | 生成 | OpenAI 兼容协议(DeepSeek / 通义 / Ollama 可换)· JSON Schema 结构化输出 |
-| 工程 | Git · GitHub Actions · pytest · k6 压测 |
+| 工程 | Git · pytest(114 用例 / pytest-asyncio)· 自研评测框架(端到端 / 检索层 / A-B)· 微基准压测 |
 
 > **"自研"和"用框架"并存,是刻意的分层**:检索层(BM25 + 向量 + RRF)是手写的,
 > 因为那部分最能体现对召回机制的理解;编排层用 LangGraph,因为它解决的问题
