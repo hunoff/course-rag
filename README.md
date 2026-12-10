@@ -311,6 +311,73 @@ BGE-M3 首次加载要几十秒,如果放在第一次 `search_knowledge` 里,
 
 ---
 
+## 🖥️ 交互 Demo(Streamlit)
+
+```bash
+run demo                      # Windows,自动带正确解释器
+python -m streamlit run demo/streamlit_app.py    # macOS / Linux
+```
+
+打开 `http://localhost:8501` 提问,能直接看到**答案之外的判定过程**:
+闸门两个信号的实测值与阈值、拒答落在哪道闸门、Agent 每一步在调什么工具。
+
+![闸门信号](docs/demo-gate.png)
+
+### 为什么这个 Demo 不提供"公开链接"
+
+Demo 是**本机跑**的,没有部署到公网。三个原因,都不是懒:
+
+1. **数据不出本机** —— 知识库是自整理资料,索引里是原文片段;公开部署等于把文档挂上网。
+2. **成本不可控** —— 每次提问真调 DeepSeek,公开链接上谁都能刷。
+3. **要展示的是内部信号** —— 闸门数值和 Agent 轨迹在 `/ask` 的响应里虽然有,
+   但走 HTTP 多一层序列化,而且 Demo 与 API 用的是**同一个 `answer_question`**,
+   不存在"演示版逻辑"这种第二套实现。
+
+### 三种状态下它分别长什么样(都是实测截图)
+
+| 场景 | 结果 | 闸门信号 |
+|---|---|---|
+| 「自回归生成时为什么要把 K、V 缓存起来?」 | 作答,1 个引用 | 覆盖率 **0.900** / 相关度 **0.612**(阈值 0.5 / 0.4) |
+| 「JSON Mode 和 JSON Schema 有什么区别?」 | 作答;agent 模式下拆 2 个子问题、4 次工具 | 覆盖率 0.567 → 拆解后 **0.621** |
+| 「什么是 Raft 共识算法?」 | **拒答**,覆盖率不足 | 覆盖率 **0.458 < 0.500** |
+
+最后一行的意义:0.458 离阈值只差 0.042。**只报"拒答准确率 100%"是不会让人看到这种边缘情况的**,
+把实测值和阈值摆在一起,才能看出"闸门是硬阈值,不是玄学"。
+
+![拒答](docs/demo-refusal.png)
+
+### Agent 模式:轨迹一行一步
+
+![Agent 轨迹](docs/demo-agent-trace.png)
+
+```
+01 plan        0 命中 1574 ms — decompose:问题同时要求成因清单和缓解措施,需分别检索
+02 presearch   search_knowledge {"query":"大模型幻觉产生的主要原因有哪些"}  5 命中 2 ms
+03 presearch   search_knowledge {"query":"缓解大模型幻觉的常用方法有哪些"}  5 命中 1 ms
+04 llm         0 命中  697 ms — 决定调用:get_chunk, get_chunk
+05 tool_call   get_chunk {"chunk_id":"...§1.4 幻觉的成因#10"}   1 命中 0 ms
+06 tool_call   get_chunk {"chunk_id":"...§4.11 幻觉抑制:多道闸门#10"} 1 命中 0 ms
+07 converge    0 命中    0 ms — 本轮无新增片段,判定已收敛
+```
+
+轨迹里能直接读出三件事:**为什么拆**(规划理由)、**查了什么**(两个子问题的实际 query)、
+**为什么停**(第 7 步收敛而不是打满 3 轮上限)。
+
+> 实现上踩过一个坑:`st.dataframe` 渲染的是 canvas,列一多就横向溢出、右侧被裁,
+> 而且文字不可选中、不进无障碍树。轨迹恰恰是这页最该看清的东西,
+> 所以改成"一步一行"的文本 —— 自动换行、可复制、窄屏也不丢内容。
+
+### 三个工程细节
+
+- **streamlit 是可选依赖**:不装它,服务 / 评测 / 单测全部照常(`requirements.txt` 里单独分组)。
+- **每个交互一次 `asyncio.run()`**:Streamlit 回调是同步的;pipeline 里所有 httpx 客户端
+  都是 `async with` 随用随建,没有跨事件循环的全局 client,所以反复 run 不会踩
+  "Event loop is closed"。
+- **展示层单独成文件**(`demo/presenters.py`):22 个纯函数测试覆盖拒答归因、闸门表格、
+  轨迹行、用量差分。streamlit 的渲染本身不写单测 —— UI 断言维护成本远高于收益。
+
+---
+
 ## 🔍 这个项目最值得看的部分
 
 不是功能,是**调试过程**。开发中定位并修复了十个真实缺陷,全部是跑评测 / 跑测试跑出来的:
@@ -401,7 +468,8 @@ hook 内部用 `git rev-parse --show-toplevel` 定位仓库根,不硬编码绝�
 | 工具协议 | **MCP**(Python SDK 2.x / stdio 传输)· 工具定义与 LLM function calling 共用一份 schema |
 | 模型层 | DeepSeek V4(flash / pro 可切)· 思考模式可关 · 实测对比后选 flash 非思考 |
 | 生成 | OpenAI 兼容协议(DeepSeek / 通义 / Ollama 可换)· JSON Schema 结构化输出 |
-| 工程 | Git · pytest(114 用例 / pytest-asyncio)· 自研评测框架(端到端 / 检索层 / A-B)· 微基准压测 |
+| 工程 | Git · pytest(139 用例 / pytest-asyncio)· 自研评测框架(端到端 / 检索层 / A-B)· 微基准压测 |
+| Demo | **Streamlit**(可选依赖)· 直接复用 `answer_question`,不另写一套演示逻辑 |
 
 > **"自研"和"用框架"并存,是刻意的分层**:检索层(BM25 + 向量 + RRF)是手写的,
 > 因为那部分最能体现对召回机制的理解;编排层用 LangGraph,因为它解决的问题
@@ -496,6 +564,9 @@ python -m app.mcp_client
 
 # 向量扫描规模压测(纯 Python vs numpy,不需要 LLM)
 python -m eval.bench_vector
+
+# 交互 Demo(需先 pip install streamlit)
+python -m streamlit run demo/streamlit_app.py
 ```
 
 输出示例(端到端,新口径):
@@ -684,6 +755,10 @@ rag-qa-system/
 │   │   ├── state.py        图状态(TypedDict + 消息 reducer)
 │   │   └── base.py         两版共用的提示词与预检索逻辑
 │   └── main.py         FastAPI 入口
+├── demo/
+│   ├── streamlit_app.py   交互 Demo(提问 / 闸门信号 / 引用 / Agent 轨迹)
+│   └── presenters.py      展示层纯函数(不依赖 streamlit,可单测)
+├── docs/                README 用截图
 ├── eval/
 │   ├── dataset.json           40 条评测集(32 库内 + 8 对抗)
 │   ├── run_eval.py            端到端评测(真实 LLM 参与)
@@ -694,7 +769,7 @@ rag-qa-system/
 │   ├── bench_vector.py        **向量扫描规模压测**(纯 Python vs numpy)
 │   ├── calibrate_thresholds.py 全局阈值标定
 │   └── calibrate_per_mode.py  分模式阈值标定
-├── tests/               单元测试(114 个)
+├── tests/               单元测试(139 个)
 │   ├── test_retrieval.py  检索层 + 并发安全回归
 │   ├── test_llm.py        JSON 解析容错 + 引用校验
 │   ├── test_chunking.py   切分逻辑
@@ -715,7 +790,7 @@ rag-qa-system/
 ## 🧪 测试
 
 ```bash
-python -m pytest tests/ -v        # 114 个单元测试,约 12 秒(不含 MCP 端到端)
+python -m pytest tests/ -v        # 139 个单元测试,约 9 秒(不含 MCP 端到端)
 ```
 
 **测试重点不是"覆盖率",而是三类高价值场景:**
@@ -729,6 +804,7 @@ python -m pytest tests/ -v        # 114 个单元测试,约 12 秒(不含 MCP �
 | `test_agent.py` | 工具参数校验(top_k 越界/空 query/编造 chunk_id)、决策分支、循环上限与收敛、两版行为一致性 |
 | `test_mcp.py` | 工具定义与描述一致性、input schema 必填项、业务错误不改抛协议异常、stdout 不被日志污染 |
 | `test_eval.py` | 拒答 precision / recall / 误拒率三个易混口径、分类汇总不漏样本、分母为 0 返回 None 而非 0% |
+| `test_demo.py` | Demo 展示层:拒答归因覆盖每个已知闸门、闸门表格判定、轨迹一行一步、用量差分、结论级别(拒答不该一律标红) |
 
 **并发安全回归测试**值得单说:
 
@@ -758,6 +834,8 @@ async def request(vec):
   三组效果差异落在 3 条样本内,属于噪声,不构成"哪个模型更好"的结论
 - Agent 的复杂度判定只在 40 条评测集上验证过;多跳拆解质量依赖模型,
   拆太窄时靠"回退原问题重试"兜底,不是每次都拆得好
+- Demo 只在本机跑,没有公网部署:知识库是自有资料(不适合公开)、真实模型调用有成本、
+  且 Demo 要展示的就是闸门与轨迹这些内部信号,公开链接反而更容易被刷
 - 目前只支持单轮问答,没有多轮对话上下文与查询改写(query rewriting)
 - PDF 解析未处理扫描件(需 OCR),复杂表格解析效果一般
 - `local` 哈希向量后端只捕捉字面重叠,无语义能力,仅用于开发期跑通链路
@@ -767,5 +845,5 @@ async def request(vec):
 - MCP Server 走 SSE / Streamable HTTP 传输,支持远程多客户端共享一个索引进程
 - 增加多轮对话与查询改写(query rewriting)
 - 检索层引入 ANN 索引(FAISS / HNSW),支撑十万级片段
-- Streamlit 在线 Demo(可直接试用的公开链接)
+- Demo 的公网部署(需要先解决鉴权与调用限额,否则等于开放别人的 API key)
 - 引入 Reranker 模型做精排

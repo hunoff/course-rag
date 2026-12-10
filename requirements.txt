@@ -28,6 +28,11 @@ langchain-openai>=0.2   # ChatOpenAI 指向 DeepSeek(OpenAI 兼容协议),提供
 # 在 2.x 上会直接 ImportError —— 所以要锁 >=2.0,不要退到 1.x。
 mcp>=2.0
 
+# ===== 可选:Streamlit 交互 Demo(demo/ 目录) =====
+# 只有跑 `run demo` 才需要;不装它,服务、评测、单测全部照常。
+# 国内建议用镜像:-i https://pypi.tuna.tsinghua.edu.cn/simple
+# streamlit>=1.36
+
 # ===== 可选:本地语义向量后端(EMBEDDING_BACKEND=local_st 时必需) =====
 # 用途:DeepSeek 官方没有 embedding 接口,本地跑 BGE-M3 补齐向量能力
 # 体积较大(会拉 PyTorch 约 2-3GB),装得慢但只需一次

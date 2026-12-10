@@ -15,7 +15,7 @@ from .config import DATA_DIR, INDEX_DIR, get_settings
 from .embeddings import clear_query_cache, embed_query, embed_texts
 from .llm import generate_answer
 from .retrieval import HybridRetriever
-from .schemas import AnswerResult
+from .schemas import AnswerResult, GateInfo
 
 _retriever = HybridRetriever()
 _indexed = False
@@ -265,6 +265,16 @@ async def _gate_and_generate(
     coverage_too_low = coverage < cov_t
     relevance_too_low = relevance < rel_t
 
+    # 记录下来供观测(Demo 展示「哪道闸门拦的、差多少」)。不参与判定。
+    gate = GateInfo(
+        mode=mode,
+        coverage=coverage,
+        coverage_threshold=cov_t,
+        relevance=relevance,
+        relevance_threshold=rel_t,
+        passed=not (coverage_too_low or relevance_too_low),
+    )
+
     if coverage_too_low or relevance_too_low:
         reasons = []
         if coverage_too_low:
@@ -277,6 +287,7 @@ async def _gate_and_generate(
             refused=True,
             refuse_reason="low_relevance(" + ";".join(reasons) + ")",
             used_context=False,
+            gate=gate,
         )
 
     # ---- 生成 ----
@@ -298,4 +309,7 @@ async def _gate_and_generate(
         result.refuse_reason = "no_valid_citation"
         result.confidence = 0.0
 
+    # 闸门信号在生成之后才挂上去,是因为后两道闸门(置信度 / 引用)也会改 refused,
+    # 这里返回的是"实际生效"的那份判定,而不是生成前的那份。
+    result.gate = gate
     return result

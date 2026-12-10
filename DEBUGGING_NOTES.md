@@ -419,3 +419,62 @@ v5  覆盖率 + 语义相似度 + 按检索模式分别标定阈值
 > 优化的第一件事是量"它占多少",不是量"它有多快"。
 > 一个 100 倍的加速如果只占 0.27%,那它是技术练习,不是性能优化 ——
 > 除非它能拆掉一个必然到来的规模限制。这两件事要在文档里说清楚,别混着讲。
+
+---
+
+## 十二、Streamlit Demo:三个只在"真跑起来"才会暴露的坑(2026-12-10)
+
+### 坑 1:示例问题是拍脑袋写的,全部被闸门拒答
+
+第一版 Demo 我凭印象写了四个示例:"Spring 事务的传播行为""@Transactional 什么时候失效"。
+点下去全部拒答 —— 因为这个知识库是《AI 应用开发核心知识手册》,里面没有一个字讲 Spring。
+
+**教训**:示例问题必须从评测集里挑,并且**实测过**再写进代码。
+最终四条示例来自 `eval/retrieval_dataset_v2.json`,并在两种模式下实测:
+
+| 示例 | hybrid | agent |
+|---|---|---|
+| 自回归生成时为什么缓存 K、V? | 作答,1 引用 | direct,1 次工具 |
+| JSON Mode 与 JSON Schema 的区别 | 作答,1 引用 | decompose,5 次工具 |
+| 幻觉的三个成因与缓解 | 作答,2 引用 | decompose,5 次工具 |
+| 什么是 Raft 共识算法? | **拒答**(覆盖率 0.458 < 0.5) | **拒答** |
+
+### 坑 2:改了被 import 的模块,Streamlit 不会重新加载它
+
+改完 `presenters.py` 新增函数后,页面直接白屏 + `ImportError: cannot import name 'step_lines'`;
+但 `pytest` 里同样的 import 一切正常。
+
+原因:Streamlit 的热重载只重跑**入口脚本**,不会重新 import 已经进 `sys.modules` 的模块。
+所以要么重启服务,要么在配 `server.runOnSave` 的同时手动重启。
+**排查信号**:单测绿 + 页面报 ImportError,基本就是这个。
+
+### 坑 3:`st.dataframe` 是 canvas,表格内容既不可选也测不到
+
+轨迹表原本用 `st.dataframe` + `column_config` 控制列宽。两个问题:
+
+1. 列一多就横向溢出,右侧被容器裁掉(参数列是变长 JSON);
+2. 内容是 canvas 画的 —— `inner_text` 取不到,无障碍树里也没有。
+
+第 2 点直接导致我的自动化验证"以为表格没渲染"(只匹配到两个列名)。
+换成 `st.table` 又被参数列撑爆。最终改成**一步一行的 markdown 文本**:
+
+```
+01 plan        0 命中 1574 ms — decompose:需分别检索成因与缓解
+02 presearch   search_knowledge {"query":"..."}  5 命中 2 ms
+07 converge     0 命中   0 ms — 本轮无新增片段,判定已收敛
+```
+
+自动换行、可复制、窄屏不丢内容,而且**能被断言**(`step_lines()` 是纯函数,单测覆盖)。
+
+### 顺带修掉的两处
+
+- **`use_container_width` 已废弃**:1.68 提示 2025-12-31 后移除,改用 `width="stretch"`。
+  警告不报错,但既然看到了就不该留着。
+- **侧边栏两列指标卡把 `local_st` 截成 `local…`**:窄侧栏放不下"后端名 + 模型名",
+  改成一行 caption。宽度不够时,`st.metric` 不如 `st.caption`。
+
+### 验证方式
+
+没有靠"看起来没问题":用 Playwright 驱动真实 Chrome,跑完整交互并截图 ——
+首页渲染 6 个关键元素、示例作答、三个 tab 切换、库外拒答、切 agent 模式、轨迹出现,
+**浏览器 console/page 错误 0 条**(URL: `http://127.0.0.1:8501/`)。

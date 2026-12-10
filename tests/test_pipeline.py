@@ -156,3 +156,94 @@ class TestGateLogic:
         cov, rel = settings.thresholds_for("不存在的模式")
         assert cov == settings.coverage_threshold
         assert rel == settings.relevance_threshold
+
+
+class TestGateSignals:
+    """闸门信号(gate)的暴露。
+
+    动机:Demo 要回答"为什么拒了",而"相关度不足"这句话本身不含信息 ——
+    是覆盖率没过还是语义没过,修法完全不同。所以把两个信号和阈值一起带出来。
+    """
+
+    @pytest.mark.asyncio
+    async def test_gate_attached_to_result(self, temp_index, tmp_path, monkeypatch):
+        """正常链路:gate 必须挂上,且数值与阈值同源。"""
+        from app.schemas import AnswerResult, Citation
+
+        data_dir = tmp_path / "data"
+        data_dir.mkdir()
+        (data_dir / "cache.md").write_text(
+            "# 缓存\n\n缓存穿透是指查询不存在的数据,请求直接打到数据库。"
+            "常用空值缓存与布隆过滤器防护。",
+            encoding="utf-8",
+        )
+        await pipeline.ensure_index_async(data_dir)
+
+        async def fake_generate(question, hits):
+            # 用真实检索结果造引用,避免被"引用校验"闸门挡掉
+            return AnswerResult(
+                answer="缓存穿透用空值缓存和布隆过滤器防护。",
+                confidence=0.9,
+                used_context=True,
+                citations=[
+                    Citation(
+                        chunk_id=hits[0][0].id,
+                        source=hits[0][0].source,
+                        page=hits[0][0].page,
+                        snippet=hits[0][0].text[:40],
+                    )
+                ],
+            )
+
+        monkeypatch.setattr(pipeline, "generate_answer", fake_generate)
+
+        result = await pipeline.answer_question("缓存穿透怎么防护?", mode="hybrid")
+        assert result.gate is not None, "gate 没挂上,Demo 就无从解释判定过程"
+        assert result.gate.mode == "hybrid"
+        assert 0.0 <= result.gate.coverage <= 1.0
+        assert 0.0 <= result.gate.relevance <= 1.0
+        # 阈值必须来自同一模式的分模式配置,不能是全局兜底值
+        cov_t, rel_t = get_settings().thresholds_for("hybrid")
+        assert result.gate.coverage_threshold == cov_t
+        assert result.gate.relevance_threshold == rel_t
+        # passed 必须与"两个信号是否都达标"一致,不能是独立算的
+        expected = result.gate.coverage >= cov_t and result.gate.relevance >= rel_t
+        assert result.gate.passed is expected
+
+    @pytest.mark.asyncio
+    async def test_gate_attached_when_low_relevance_refusal(self, temp_index, tmp_path, monkeypatch):
+        """被闸门拦下时也要带信号 —— 这时才是最需要解释的时刻。"""
+        from app.schemas import AnswerResult
+
+        data_dir = tmp_path / "data"
+        data_dir.mkdir()
+        (data_dir / "a.md").write_text("# A\n\n全部内容都在这里。", encoding="utf-8")
+        await pipeline.ensure_index_async(data_dir)
+
+        async def fake_generate(question, hits):  # pragma: no cover - 不该被调用
+            return AnswerResult(answer="should not be called", confidence=0.9)
+
+        monkeypatch.setattr(pipeline, "generate_answer", fake_generate)
+
+        result = await pipeline.answer_question(
+            "如何用 Rust 从零实现操作系统内核并进行内存分页管理?", mode="hybrid"
+        )
+        assert result.refused is True
+        assert result.gate is not None
+        assert result.gate.passed is False
+        # 拒答原因里出现的数字要与 gate 里的数字一致,不能两套口径
+        assert f"{result.gate.coverage:.3f}" in (result.refuse_reason or "") or (
+            f"{result.gate.relevance:.3f}" in (result.refuse_reason or "")
+        )
+
+    @pytest.mark.asyncio
+    async def test_gate_is_none_on_empty_retrieval(self):
+        """检索为空时没有信号可算,必须是 None 而不是全 0 的假信号。
+
+        全 0 会被读成"覆盖率 0、相关度 0",让人误以为是阈值判下来的;
+        实际根本没检索到东西,那是另一个问题(索引/向量对不上)。
+        """
+        result = await pipeline._gate_and_generate("随便问", [], [], "hybrid")
+        assert result.refused is True
+        assert result.refuse_reason == "no_retrieval"
+        assert result.gate is None

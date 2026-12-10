@@ -13,6 +13,7 @@ REM    run agent              agent A/B eval (langgraph vs lightweight)
 REM    run mcp                MCP server self-check (list tools via stdio)
 REM    run models             model selection compare (flash / pro / no-thinking)
 REM    run bench              vector scan benchmark (python loop vs numpy)
+REM    run demo               interactive web demo (Streamlit, port 8501)
 REM    run server             start FastAPI on port 8000
 REM    run test               run pytest
 REM ============================================================
@@ -47,11 +48,12 @@ if "%CMD%"=="agent" goto do_agent
 if "%CMD%"=="mcp" goto do_mcp
 if "%CMD%"=="models" goto do_models
 if "%CMD%"=="bench" goto do_bench
+if "%CMD%"=="demo" goto do_demo
 if "%CMD%"=="server" goto do_server
 if "%CMD%"=="test" goto do_test
 
 echo [ERROR] Unknown command: %CMD%
-echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / models / bench / server / test
+echo Available: check / key / index / eval / retrieval / calibrate / agent / mcp / models / bench / demo / server / test
 pause
 exit /b 1
 
@@ -95,6 +97,12 @@ goto end
 "%PY%" -m eval.bench_vector
 goto end
 
+:do_demo
+REM Streamlit 没装时 python 会直接报 ModuleNotFoundError,这里补一句提示
+"%PY%" -m streamlit run demo\streamlit_app.py --server.port 8501
+if errorlevel 1 echo [HINT] streamlit not installed? pip install streamlit
+goto end
+
 :do_server
 "%PY%" -m uvicorn app.main:app --reload --port 8000
 goto end
@@ -116,6 +124,7 @@ echo   run agent        agent A/B eval (langgraph vs lightweight)
 echo   run mcp          MCP server self-check
 echo   run models       model selection compare
 echo   run bench        vector scan benchmark (python vs numpy)
+echo   run demo         interactive web demo (Streamlit)
 echo   run server       start FastAPI service
 echo   run test         run unit tests
 echo.

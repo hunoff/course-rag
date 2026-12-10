@@ -67,6 +67,25 @@ class AgentTrace(BaseModel):
         return [s.tool for s in self.steps if s.tool]
 
 
+class GateInfo(BaseModel):
+    """闸门的两个信号与它们对应的阈值。
+
+    为什么要把这个暴露出来?因为"拒答"是个结果,不是解释。同一句
+    "相关度不足"可能是覆盖率没过、也可能是语义没过,而两者的修法完全不同:
+    前者通常是切分或分词问题,后者是检索或阈值问题。
+    没有这两个数字,回答"为什么拒了"就只能靠猜。
+
+    只用于观测(Demo / 排查),不参与判定 —— 判定逻辑仍是 pipeline 里的那两行比较。
+    """
+
+    mode: str
+    coverage: float = 0.0
+    coverage_threshold: float = 0.0
+    relevance: float = 0.0
+    relevance_threshold: float = 0.0
+    passed: bool = False
+
+
 class AnswerResult(BaseModel):
     """最终答案。
 
@@ -82,6 +101,8 @@ class AnswerResult(BaseModel):
     used_context: bool = Field(default=False, description="是否真的基于检索内容作答")
     # 只有 mode="agent" 才有轨迹。三档原有模式恒为 None,响应契约不变
     agent_trace: AgentTrace | None = None
+    # 闸门信号,仅观测用;检索为空时没有信号可言,故为 None
+    gate: GateInfo | None = None
 
 
 class EvalCase(BaseModel):
